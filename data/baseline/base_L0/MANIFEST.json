@@ -1,0 +1,47 @@
+{
+  "project": "DSP Project 5 - LEO satellite positioning",
+  "team": "4A",
+  "case": "base_L0",
+  "interface_version": "0.1-draft",
+  "generator": "src/data_generator/generate.py",
+  "config": "configs/baseline_L0.json",
+  "note": "Example case is synthetic, not real RF measurement. Truth is evaluator-only.",
+  "files": {
+    "input/iq.bin": {
+      "bytes": 31343800,
+      "sha256": "0fe66a403b9b7e97fb3c3f1082a42c2b98c2abd81a26fa457b1080d00793102d"
+    },
+    "input/ephemeris.csv": {
+      "bytes": 67447,
+      "sha256": "239133e9639b4ff92654a65e7de20550258dfa0aa4bcd3f0ed0b5e0431543cb1"
+    },
+    "input/meta.json": {
+      "bytes": 598,
+      "sha256": "f6051dc0d4a3adf6c5f9ac927e6154b3d50a2b37b7510fc9a27985293875d9bc"
+    },
+    "truth/ground_truth.json": {
+      "bytes": 681,
+      "sha256": "1cd41ae0dd8869e6cc652706a10d8ccdcac28ea5c3a336f5944632cf4b202ac3"
+    },
+    "truth/truth_doppler.csv": {
+      "bytes": 232790,
+      "sha256": "f0b848f4b28ff33ab917514994cc968e3c90b134dadf27599fd6dcd2441da3ce"
+    },
+    "output/result.json": {
+      "bytes": 693,
+      "sha256": "3b5126abedd504b8666985a011b7392c059a8b4c7d9046eab56f1e64c788ad87"
+    },
+    "output/doppler_estimates.csv": {
+      "bytes": 22363,
+      "sha256": "f27458838d1148d259a31fef875e664505afcb6b0def042578b2febd632b6c17"
+    },
+    "output/validation.json": {
+      "bytes": 526,
+      "sha256": "9abd4714777a7786f536ec0f3c6e852d267d278c7ddf9c9c625a9e43d2265f28"
+    },
+    "output/metrics.json": {
+      "bytes": 437,
+      "sha256": "8624dc82264ddfee88faf7e44070f366a1b6c4d0d855c93d47a3c1897e9c5e68"
+    }
+  }
+}

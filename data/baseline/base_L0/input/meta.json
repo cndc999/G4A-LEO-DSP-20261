@@ -1,0 +1,22 @@
+{
+  "interface_version": "0.1-draft",
+  "case_id": "base_L0",
+  "error_level": "L0",
+  "fc_hz": 137500000.0,
+  "fs_hz": 8000.0,
+  "num_samples": 3917975,
+  "t0_utc": "2026-12-08T00:00:00Z",
+  "rx_height_m": 0.0,
+  "prior": {
+    "lat_deg": 21.174903737664515,
+    "lon_deg": 105.7221325516697,
+    "radius_m": 50000.0
+  },
+  "el_mask_deg": 10.0,
+  "cn0_dbhz_tca": 49.03089986991944,
+  "snr_db_over_fs_tca": 10.0,
+  "iq_format": "complex64_le_interleaved_iq",
+  "ephemeris_frame": "ECEF_WGS84",
+  "time_origin": "first_iq_sample_receive_time_s",
+  "doppler_sign_convention": "approaching_positive"
+}

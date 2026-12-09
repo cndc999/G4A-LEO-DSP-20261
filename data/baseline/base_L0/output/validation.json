@@ -1,0 +1,22 @@
+{
+  "valid": true,
+  "interface_version": "0.1-draft",
+  "case_id": "base_L0",
+  "num_samples": 3917975,
+  "duration_s": 489.74675,
+  "ephemeris_dt_s": 1.0,
+  "prior_truth_distance_m": 21237.637458317156,
+  "max_ephemeris_truth_doppler_error_hz": 2.71485021130502e-08,
+  "max_abs_instantaneous_f_hz": 2987.6910143293,
+  "max_allowed_f_hz": 3600.0,
+  "checks": [
+    "schema",
+    "truth_isolation",
+    "iq_length",
+    "ephemeris_grid",
+    "time_coverage",
+    "prior_geometry",
+    "doppler_physics",
+    "alias_guard"
+  ]
+}

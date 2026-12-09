@@ -1,0 +1,27 @@
+{
+  "success": true,
+  "lat_deg": 21.028509334415105,
+  "lon_deg": 105.85418385268285,
+  "h_m": 0.0,
+  "ecef_m": [
+    -1627101.8980036802,
+    5729369.996139003,
+    2274341.560044526
+  ],
+  "clock_offset_hz": 0.000328799689752881,
+  "clock_rate_coef_hz": -0.001082523590644567,
+  "residual_rms_hz": 0.005761691346957832,
+  "nfev": 7,
+  "start": "prior",
+  "prior_dist_m": 21235.76441654143,
+  "interface_version": "0.1-draft",
+  "n_used": 490,
+  "n_total": 490,
+  "runtime_s": 1.2692450580034347,
+  "method": "two-stage FFT+dechirp, nonlinear least-squares",
+  "mirror": {
+    "lat_deg": 17.92318491418485,
+    "lon_deg": 110.25008315585714,
+    "residual_rms_hz": 0.4532982037123034
+  }
+}
