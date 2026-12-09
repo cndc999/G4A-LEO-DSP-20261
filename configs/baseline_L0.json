@@ -1,0 +1,23 @@
+{
+  "interface_version": "0.1-draft",
+  "case_id": "base_L0",
+  "error_level": "L0",
+  "seed": 101,
+  "fc_hz": 137500000.0,
+  "fs_hz": 8000.0,
+  "h_sat_m": 550000.0,
+  "inc_deg": 53.0,
+  "el_mask_deg": 10.0,
+  "max_elev_deg": 60.0,
+  "pass_side": "east",
+  "rx_lat_deg": 21.0285,
+  "rx_lon_deg": 105.8542,
+  "rx_h_m": 0.0,
+  "prior_radius_m": 50000.0,
+  "snr_tca_db": 10.0,
+  "a_tca": 1.0,
+  "t0_utc": "2026-12-08T00:00:00Z",
+  "ephemeris_dt_s": 1.0,
+  "truth_doppler_dt_s": 0.1,
+  "f_inst_dt_s": 0.01
+}
