@@ -1,0 +1,51 @@
+{
+  "suite": "G4A Challenge 100",
+  "case_count": 100,
+  "cases_per_level": {
+    "L0": 20,
+    "L1": 20,
+    "L2": 20,
+    "L3": 20,
+    "L4": 20
+  },
+  "unique_receiver_locations": 20,
+  "all_passed_validator": true,
+  "iq_total_bytes": 2682112400,
+  "iq_total_GB_decimal": 2.682,
+  "duration_min_s": 246.16175,
+  "duration_max_s": 594.945125,
+  "duration_mean_s": 419.08,
+  "spotcheck_algorithm_cases": [
+    {
+      "case_id": "g4a_001_l0",
+      "algorithm_success": true,
+      "horizontal_error_m": 0.8490122298440342,
+      "doppler_rmse_hz": 0.006249443937797299
+    },
+    {
+      "case_id": "g4a_021_l1",
+      "algorithm_success": true,
+      "horizontal_error_m": 2.432807725643201,
+      "doppler_rmse_hz": 0.02341613200008436
+    },
+    {
+      "case_id": "g4a_041_l2",
+      "algorithm_success": true,
+      "horizontal_error_m": 0.33420265846476216,
+      "doppler_rmse_hz": 0.01301006023210244
+    },
+    {
+      "case_id": "g4a_061_l3",
+      "algorithm_success": true,
+      "horizontal_error_m": 556.3757503017038,
+      "doppler_rmse_hz": 0.011533625065144958
+    },
+    {
+      "case_id": "g4a_081_l4",
+      "algorithm_success": true,
+      "horizontal_error_m": 2413.519123470873,
+      "doppler_rmse_hz": 0.007034488247040089
+    }
+  ],
+  "privacy": "Public archives contain input/ only. Never publish truth/ or private plans."
+}

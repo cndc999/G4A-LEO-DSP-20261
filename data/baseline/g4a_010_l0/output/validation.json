@@ -1,0 +1,13 @@
+{
+  "valid": true,
+  "case_id": "g4a_010_l0",
+  "error_level": "L0",
+  "interface_version": "0.1-draft",
+  "num_samples": 4753584,
+  "duration_s": 594.197875,
+  "prior_truth_distance_m": 26961.520091765477,
+  "max_ephemeris_truth_doppler_error_hz": 2.7223336473980453e-08,
+  "max_true_physics_error_hz": 4.956746124662459e-11,
+  "public_ephemeris_intentionally_biased": false,
+  "max_abs_instantaneous_f_hz": 2942.3506915176
+}
