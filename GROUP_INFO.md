@@ -11,7 +11,7 @@
 |---|---|---|---|
 | Dam The Anh | 202414607 | Leader | Dam595 |
 | Nguyen Le Quang Anh | 202414611 | Member | cndc999 |
-| Nguyen Dang Anh Dung | 202414619 | Member | |
+| Nguyen Dang Anh Dung | 202414619 | Member | anhdungwwhs |
 | Tran Ngoc Huyen | 202414629 | Member |  |
 
 ## Initial task allocation
