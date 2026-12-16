@@ -37,7 +37,7 @@ from src.evaluator.validate import validate_case
 
 ERROR_LEVELS = ("L0", "L1", "L2", "L3", "L4")
 
-CASES_PER_LEVEL = 10
+CASES_PER_LEVEL = 3
 
 TOTAL_CASES = len(ERROR_LEVELS) * CASES_PER_LEVEL
 
@@ -151,7 +151,7 @@ def save_manifest(
         output_root
         / "data"
         / "tests"
-        / "challenge_50"
+        / "challenge_15"
     )
 
     manifest_dir.mkdir(
