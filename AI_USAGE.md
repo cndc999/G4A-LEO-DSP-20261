@@ -1,14 +1,11 @@
-# AI usage declaration
+# AI usage disclosure
 
-Teams may use AI during development, but they must verify the results and take responsibility for the submitted work.
+The Phase-2 repository was developed with AI assistance for implementation,
+documentation and code review. The team must independently inspect the
+physical assumptions, understand the equations and verify all benchmark
+claims before submitting/publishing. All model limitations and current L3/L4
+failure modes are explicitly documented.
 
-| Date | Tool/model | Purpose | Affected part | How the team verified it |
-|---|---|---|---|---|
-|  |  |  |  |  |
-
-## Team declaration
-
-The team confirms that all submitted source code, data, results, and reasoning have been checked, understood, and can be explained during the presentation and individual questioning.
-
-Team representative:  
-Last updated:
+Do not publish private data, tokens or other people's intellectual property.
+The browser website is an educational simulation; benchmark numbers come from
+actual Python runs and are documented separately.

@@ -1,12 +1,8 @@
-# Evaluator and validator
+# Independent evaluator
 
-Place metrics, evaluator, validator, and interface-checking scripts here.
+- `validate.py`: input schema, physics, truth isolation, and L3 public-orbit bias.
+- `evaluate.py`: ENU errors, frequency RMSE/bias, residual and timing.
 
-Document:
-
-- metric formulas;
-- units;
-- validity conditions;
-- error handling;
-- how to run the evaluator;
-- an example result.
+Only evaluator modules may read case truth/ files. Do not import evaluator
+inside the algorithm package. A low Doppler residual is not proof of an
+accurate receiver position.

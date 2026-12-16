@@ -1,8 +1,6 @@
-# Data generator
+# Data Generator
 
-Place the baseline and advanced data-generator source code here.
+- `generate.py`: Shared deterministic L0-L4 generator and data packaging. L0 path uses circular Kepler orbit, geometric Doppler and complex AWGN.
+- `phase2/errors.py`: Phase 2 physical models (L1 amplitude, L2 clock, L3 RIC ephemeris bias, L4 thin-shell ionosphere).
 
-- `baseline/`: data following the common model defined in Phase 1.
-- `advanced/`: extensions designed by the team.
-
-Each generator must have a configuration, a reproducible seed, and run instructions.
+All formula terms are annotated with SI units. The generator writes ground truth outside `input/`; the positioning algorithm cannot access those parameters.

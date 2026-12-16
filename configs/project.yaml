@@ -1,23 +1,22 @@
 project:
-  name: "DSP Challenge"
-  group_id: "TODO"
-  topic: "TODO"
-  interface_version: "0.1.0"
+  name: "LEO Satellite Positioning - DSP Project 5"
+  group_id: "4A"
+  topic: "LEO Satellite Positioning"
+  interface_version: "0.1-draft"   # Internal proposal; approval pending
 
 runtime:
-  language: "TODO"
-  entrypoint: "TODO"
-  command: "TODO"
+  language: "Python 3.11+"
+  entrypoint: "scripts/generate_data.py"
+  command: "python scripts/generate_data.py --validate"
   max_runtime_seconds: null
 
 data:
-  sampling_rate_hz: null
-  units: "TODO"
-  baseline_generator_command: "TODO"
-  advanced_generator_command: "TODO"
+  sampling_rate_hz: 8000
+  units: "SI; ECEF/WGS-84; Hz, s, m, m/s; degrees for *_deg"
+  baseline_generator_command: "python scripts/generate_data.py --validate"
+  advanced_generator_command: "Not implemented: L1-L4 are Phase 2 extensions"
 
 evaluation:
-  command: "TODO"
-  primary_metric: "TODO"
-  higher_is_better: null
-
+  command: "Not included in generator-only pack"
+  primary_metric: "position_error_horizontal_m"
+  higher_is_better: false

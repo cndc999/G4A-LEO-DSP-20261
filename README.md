@@ -1,86 +1,162 @@
-# DSP Challenge — Team Repository Template
+# DSP Project 5 | LEO Satellite Positioning | Team 4A
 
-This repository stores all source code, data, documents, and evidence of the team’s work.
+A complete, readable **Python** implementation in the **original university repository template**. The default algorithm has an L0 baseline and a Phase-2 research path. Python is permitted by the instructor.
 
-## Getting started
+**Website:** open `index.html` directly or publish this repository on any static web server. The website teaches the models and contains browser-side interactive experiments. It is NOT a Python execution environment, and Phase-2 browser experiments must not be confused with full Python benchmark results.
 
-1. Rename the repository using your team/topic identifier.
-2. Fill in [GROUP_INFO.md](GROUP_INFO.md).
-3. Read [docs/interface.md](docs/interface.md) and complete your interface specification.
-4. Update [configs/project.yaml](configs/project.yaml).
-5. Put source code in src/, data in data/, reports in reports/, and slides in slides/.
-6. Keep the work log up to date in logs/.
+## Folder convention (same as instructor template)
 
-## Repository structure
+The repository keeps the original root-level directories: `configs/`, `docs/`, `src/`, `data/`, `reports/`, `slides/`, `logs/`, `artifacts/` plus mandatory `GROUP_INFO.md`, `AI_USAGE.md` and `README.md`. The static `index.html`, test suite, and run scripts are supplementary and do not replace the template.
 
-```text
-.
-├── GROUP_INFO.md                 # Team and topic information
-├── AI_USAGE.md                   # AI usage declaration
-├── README.md
-├── configs/                      # Run configuration and interface version
-├── docs/                         # Model, interface, and usage documentation
-├── src/
-│   ├── data_generator/           # Baseline and advanced data generators
-│   ├── algorithm/                # Baseline and advanced algorithms
-│   └── evaluator/                # Metrics, evaluator, and validator
-├── data/
-│   ├── baseline/                 # Public baseline data
-│   ├── advanced/                 # Team-generated advanced data
-│   └── tests/                    # Test data and test cases
-├── reports/                      # Technical report and appendices
-├── slides/                       # Presentation slides
-├── logs/
-│   ├── meetings/                 # Meeting minutes
-│   └── work/                     # Work logs
-└── artifacts/                    # Run results, plots, demos, and evidence
-```
+**`data/baseline/` = L0 reference cases; `data/advanced/` = Phase 2 challenge cases (L1–L4).**
+The Phase 1 course deliverable is the *agreement*, not all baseline code. Both the original estimator and upgraded estimator can process the L0 case. The new modules are nested in `src/*/phase2/`. See [`docs/PHASES_AND_TEMPLATE.md`](docs/PHASES_AND_TEMPLATE.md).
 
-## Challenge data for other teams
-
-Challenge datasets must be uploaded to the shared [Google Drive folder] ().
-
-Inside that shared folder, use the following structure:
+## One-minute overview
 
 ```text
-Projects/
-└── Project-1/
-    ├── Team-01/
-    ├── Team-02/
-    ├── Team-03/
-    └── ...
+SATELLITE MODEL -> GENERATOR L0/L1/L2/L3/L4
+                        |
+          input/iq.bin + ephemeris.csv + meta.json
+                        |
+              STFT spectrogram (FFT per window)
+                        |
+           Viterbi-like Doppler ridge tracking
+                        |
+               Doppler-rate smoothing
+                        |
+               de-chirp + long FFT
+                        |
+        nonlinear position solver (Huber or L2)
+                        |
+        output/result.json + doppler_estimates.csv
+                        |
+           evaluator reads protected truth/
 ```
 
-Each team must:
+### What is already implemented?
 
-1. Create one folder named `Team-xx` inside `Projects/Project-1/`.
-2. Upload its challenge datasets into that team folder.
-3. Keep the folder name consistent with the team ID in `GROUP_INFO.md`.
-4. Include a short `README.md` or `manifest` describing each dataset, its configuration, its expected format, and the reason why the simulated cases are realistic.
-5. Do not upload passwords, tokens, personal data, or unrelated files.
+| Feature | File | Status |
+| --- | --- | --- |
+| L0: Kepler orbit, Doppler, complex AWGN IQ | `src/data_generator/generate.py` | Implemented, regression-tested |
+| L1: SNR variation from slant range | `src/data_generator/phase2/errors.py` | Implemented |
+| L2: clock ppm offset + linear drift | `src/data_generator/phase2/errors.py` | Implemented (no stochastic TCXO model) |
+| L3: RIC-biased publicly supplied ephemeris | `src/data_generator/phase2/errors.py` | Implemented (simplified model) |
+| L4: thin-shell ionospheric Doppler | `src/data_generator/phase2/errors.py` | Implemented (illustrative, not IRI data) |
+| Baseline FFT + de-chirp | `src/algorithm/estimate.py` | Implemented |
+| Phase-2 STFT + DP ridge + de-chirp | `src/algorithm/phase2/estimate.py` | Implemented |
+| Ordinary LS / weighted Huber solver | `src/algorithm/position.py` | Implemented |
+| Contract validation / independent evaluator | `src/evaluator/` | Implemented |
+| Multi-seed experiment runner | `scripts/batch_evaluate.py` | Implemented |
+| Public 13-tab teaching website | `index.html` | Included, static |
 
-The repository should contain the generator and documentation for the challenge data; the shared Drive folder stores the data files used to challenge the other teams.
+## Setup
 
-## Important rules
+Requires Python 3.11+ (NumPy, SciPy, Matplotlib for optional plots, pytest).
 
-- Do not commit passwords, tokens, personal data, or local environment files.
-- Every important simulated dataset must have a description and justification in the documentation.
-- Commits do not replace work logs. Logs should record what was tried, what happened, and what decisions were made.
-- Every component must include instructions for reproducing its results.
-- Ask the instructor before using Git LFS or external storage for large files.
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q
+```
 
-## Minimum run commands
+From the **repository root**, run:
 
-Fill in the team’s actual commands here:
+```bash
+# L0 end-to-end: original DSP / ordinary least squares
+python scripts/run_phase2.py --config configs/baseline_L0.json --algorithm baseline
+
+# L0 end-to-end: new STFT ridge / weighted Huber algorithm
+python scripts/run_phase2.py --config configs/baseline_L0.json --algorithm phase2
+
+# Phase-2 data: amplitude varies with satellite range
+python scripts/run_phase2.py --config configs/phase2_L1.json
+
+# Phase-2 data: additionally clock frequency offset and drift
+python scripts/run_phase2.py --config configs/phase2_L2.json
+
+# Phase-2 data: additionally biased public ephemeris
+python scripts/run_phase2.py --config configs/phase2_L3.json
+
+# Phase-2 data: additionally thin-shell ionosphere
+python scripts/run_phase2.py --config configs/phase2_L4.json
+
+# Use a different team's *input/* files, already complying with the interface:
+python scripts/run_phase2.py --config configs/phase2_L1.json --mode algorithm --case-dir data/tests/other_team_case
+
+# Multiple seeds (creates full 31 MB input case per seed)
+python scripts/batch_evaluate.py --config configs/phase2_L1.json --seeds 101 102 103
+```
+
+`--mode algorithm` reads only `input/` and creates `output/`. It does not use `truth/`. `--mode evaluate` is for locally owned cases with protected truth available.
+
+## Repo structure (original template preserved)
 
 ```text
-# Install the environment
-
-# Generate baseline data
-
-# Generate advanced data
-
-# Run the algorithm
-
-# Run the evaluator
+index.html                   # Static educational Phase-2 website, root requirement
+configs/
+  baseline_L0.json           # Original regression case
+  phase2_L1.json           # Slant-range SNR
+  phase2_L2.json           # Clock ppm + drift
+  phase2_L3.json           # Biased ephemeris in RIC
+  phase2_L4.json           # Thin-shell ionosphere
+src/
+  common/geometry.py         # ECI/ECEF, WGS-84, orbital pass, Doppler/light-time
+  data_generator/
+    phase2/errors.py          # Pure, readable L1-L4 physical models
+    generate.py               # Time grid, IQ synthesis, output package
+  algorithm/
+    input.py                  # Reads public data contract only
+    estimate.py               # Original FFT baseline
+    phase2/estimate.py        # STFT, DP ridge, de-chirp/fine FFT
+    position.py               # L2/Huber nonlinear least squares + mirror case
+  evaluator/
+    validate.py               # Truth-isolated contract and physical checks
+    evaluate.py               # ENU and Doppler metrics
+scripts/
+  generate_data.py           # Generator CLI
+  run_baseline.py            # Legacy compatible L0 command
+  run_phase2.py              # Main L0-L4 pipeline
+  batch_evaluate.py          # Multi-seed experiments
+  inspect_case.py            # Original inspection utility
+  make_plots.py              # Original plotting utility
+data/
+  baseline/ advanced/ tests/ # Case directories generated on demand
+reports/PHASE2_SMOKE_RUNS.md # Real single-seed smoke-test results
+logs/ reports/ slides/ artifacts/ docs/ tests/  # Original template structure
 ```
+
+## Data and sharing contract
+
+Each generated case has:
+
+```text
+case_id/
+  input/
+    iq.bin                # interleaved little-endian complex float32, 8 bytes/sample
+    ephemeris.csv         # t_s, ECEF position [m], ECEF velocity [m/s]
+    meta.json             # sampling, frequency, prior, declared difficulty level
+  truth/
+    ground_truth.json     # receiver position and true simulation parameters
+    truth_doppler.csv     # ideal Doppler and instantaneous baseband frequency
+  output/
+    doppler_estimates.csv # t_s, f_hat_hz, fdot_hzps, snr_db, used
+    result.json           # estimated receiver and solver diagnostics
+    metrics.json          # evaluator-only scores
+    validation.json       # contract and physics check
+```
+
+Only `input/` is released as the blind **challenge** to other teams. Keep `truth/` private until authorized evaluation. Never put secrets or private datasets in the public `index.html`.
+
+## Scientific limits (important)
+
+- L0 and L1/L2 examples work well, but L3-L4 introduce **systematic model errors**. STFT and Huber **cannot correct an unknown biased orbit or unknown ionospheric delay by themselves**. The Phase-2 smoke-test errors are disclosed in `reports/PHASE2_SMOKE_RUNS.md`.
+- The 1.97 m L0 accuracy is **one synthetic seed**, not a real-world guarantee. Use multi-seed benchmarks and cross-team data.
+- The simulated L3 orbit displacement is **not** a full SGP4/TLE covariance model. L4 thin-shell TEC is not measured TEC.
+- `success=true` reports numerical solver convergence, not a certification that the estimated position is accurate.
+- `snr_db` output is FFT **peak-to-median contrast**; it is not calibrated radio receiver SNR. Weighted Huber uses it only as a bounded **relative quality weight**.
+- A known height and a receiver prior are currently assumed; a one-pass, one-satellite solution can have mirrored ambiguities.
+
+Read [`docs/data-model.md`](docs/data-model.md), [`docs/algorithm.md`](docs/algorithm.md) and [`docs/interface.md`](docs/interface.md) for equations and contracts.
+
+The originally supplied course template, `GROUP_INFO.md`, `AI_USAGE.md`, `configs/project.yaml`, work log and folder layout are preserved. Review and complete those administrative documents before public release.
