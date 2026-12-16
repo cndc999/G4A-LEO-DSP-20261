@@ -13,6 +13,17 @@ All timestamps refer to **receive time** relative to first IQ sample.
   `fs_hz`, `num_samples`, `rx_height_m`, `prior{lat_deg,lon_deg,radius_m}`,
   `t0_utc`, `iq_format`, `ephemeris_frame`, `time_origin`, signal convention.
 
+### Signal strength: `snr_tca_db` vs C/N0
+
+Generator configs (`configs/*.json`) set `snr_tca_db`: the SNR at closest approach
+measured over the whole complex sampling band `fs`. `meta.json` reports both
+`snr_db_over_fs_tca` (= `snr_tca_db`) and `cn0_dbhz_tca`, derived as
+
+    C/N0 [dB-Hz] = SNR_band [dB] + 10*log10(fs)
+
+e.g. `snr_tca_db = 10`, `fs = 8000 Hz` gives `C/N0 = 10 + 39.03 = 49.03 dB-Hz`,
+the agreed L0 value. C/N0 is the bandwidth-independent quantity to compare cases.
+
 ## Truth: evaluator only
 
 - `truth/ground_truth.json`: true receiver, seed, actual orbit and error parameters.
@@ -30,9 +41,9 @@ All timestamps refer to **receive time** relative to first IQ sample.
 
 ## Compatibility
 
-`interface_version='0.1-draft'` is kept for the existing project exchange.
-This package does **not** assume other teams have approved it. External cases
-must use a documented compatible schema before Algorithm can read them.
+`interface_version='1.0'` was agreed by teams 4A and 4B on 2026-12-08
+(`logs/meetings/meeting-2026-12-08.md`). External cases must use this schema
+before Algorithm can read them; any schema change needs a new agreed version.
 
 `error_level='L0'..'L4'` records cumulative challenge difficulty. The Algorithm
 is NOT allowed to read truth to learn which error values were generated.

@@ -16,11 +16,11 @@
 4. Walk through I/Q -> FFT -> peak refine -> dechirp -> curve -> least-squares -> location.
 5. Show exact `input/`, `truth/`, `output/` interface and why solver must not read truth.
 6. Show evaluator, one-case L0 results and important limitations.
-7. Show HTML live, then open table of open Agreement decisions and request three-team/instructor confirmation.
+7. Show HTML live, then open table of open Agreement decisions and request instructor confirmation of the open items (evaluator thresholds, cross-test).
 
 ## Do not claim
 
-- Do not claim the Agreement is approved; interface version is 0.1-draft.
+- The L0 baseline and interface 1.0 are agreed by 4A and 4B only; do not claim the instructor approved the full Agreement.
 - Do not claim all L1-L4 code has been ported to Python.
 - Do not claim 2-meter real-world satellite positioning accuracy or multi-seed robustness.
 - Do not hide the 50-km prior or known ground height.

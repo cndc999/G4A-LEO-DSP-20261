@@ -1,6 +1,6 @@
 [
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_001_l0",
     "error_level": "L0",
     "seed": 60101,
@@ -33,7 +33,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_002_l0",
     "error_level": "L0",
     "seed": 60102,
@@ -66,7 +66,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_003_l0",
     "error_level": "L0",
     "seed": 60103,
@@ -99,7 +99,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_004_l0",
     "error_level": "L0",
     "seed": 60104,
@@ -132,7 +132,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_005_l0",
     "error_level": "L0",
     "seed": 60105,
@@ -165,7 +165,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_006_l0",
     "error_level": "L0",
     "seed": 60106,
@@ -198,7 +198,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_007_l0",
     "error_level": "L0",
     "seed": 60107,
@@ -231,7 +231,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_008_l0",
     "error_level": "L0",
     "seed": 60108,
@@ -264,7 +264,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_009_l0",
     "error_level": "L0",
     "seed": 60109,
@@ -297,7 +297,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_010_l0",
     "error_level": "L0",
     "seed": 60110,
@@ -330,7 +330,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_011_l0",
     "error_level": "L0",
     "seed": 60111,
@@ -363,7 +363,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_012_l0",
     "error_level": "L0",
     "seed": 60112,
@@ -396,7 +396,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_013_l0",
     "error_level": "L0",
     "seed": 60113,
@@ -429,7 +429,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_014_l0",
     "error_level": "L0",
     "seed": 60114,
@@ -462,7 +462,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_015_l0",
     "error_level": "L0",
     "seed": 60115,
@@ -495,7 +495,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_016_l0",
     "error_level": "L0",
     "seed": 60116,
@@ -528,7 +528,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_017_l0",
     "error_level": "L0",
     "seed": 60117,
@@ -561,7 +561,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_018_l0",
     "error_level": "L0",
     "seed": 60118,
@@ -594,7 +594,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_019_l0",
     "error_level": "L0",
     "seed": 60119,
@@ -627,7 +627,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_020_l0",
     "error_level": "L0",
     "seed": 60120,
@@ -660,7 +660,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_021_l1",
     "error_level": "L1",
     "seed": 60121,
@@ -693,7 +693,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_022_l1",
     "error_level": "L1",
     "seed": 60122,
@@ -726,7 +726,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_023_l1",
     "error_level": "L1",
     "seed": 60123,
@@ -759,7 +759,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_024_l1",
     "error_level": "L1",
     "seed": 60124,
@@ -792,7 +792,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_025_l1",
     "error_level": "L1",
     "seed": 60125,
@@ -825,7 +825,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_026_l1",
     "error_level": "L1",
     "seed": 60126,
@@ -858,7 +858,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_027_l1",
     "error_level": "L1",
     "seed": 60127,
@@ -891,7 +891,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_028_l1",
     "error_level": "L1",
     "seed": 60128,
@@ -924,7 +924,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_029_l1",
     "error_level": "L1",
     "seed": 60129,
@@ -957,7 +957,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_030_l1",
     "error_level": "L1",
     "seed": 60130,
@@ -990,7 +990,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_031_l1",
     "error_level": "L1",
     "seed": 60131,
@@ -1023,7 +1023,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_032_l1",
     "error_level": "L1",
     "seed": 60132,
@@ -1056,7 +1056,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_033_l1",
     "error_level": "L1",
     "seed": 60133,
@@ -1089,7 +1089,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_034_l1",
     "error_level": "L1",
     "seed": 60134,
@@ -1122,7 +1122,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_035_l1",
     "error_level": "L1",
     "seed": 60135,
@@ -1155,7 +1155,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_036_l1",
     "error_level": "L1",
     "seed": 60136,
@@ -1188,7 +1188,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_037_l1",
     "error_level": "L1",
     "seed": 60137,
@@ -1221,7 +1221,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_038_l1",
     "error_level": "L1",
     "seed": 60138,
@@ -1254,7 +1254,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_039_l1",
     "error_level": "L1",
     "seed": 60139,
@@ -1287,7 +1287,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_040_l1",
     "error_level": "L1",
     "seed": 60140,
@@ -1320,7 +1320,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_041_l2",
     "error_level": "L2",
     "seed": 60141,
@@ -1353,7 +1353,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_042_l2",
     "error_level": "L2",
     "seed": 60142,
@@ -1386,7 +1386,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_043_l2",
     "error_level": "L2",
     "seed": 60143,
@@ -1419,7 +1419,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_044_l2",
     "error_level": "L2",
     "seed": 60144,
@@ -1452,7 +1452,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_045_l2",
     "error_level": "L2",
     "seed": 60145,
@@ -1485,7 +1485,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_046_l2",
     "error_level": "L2",
     "seed": 60146,
@@ -1518,7 +1518,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_047_l2",
     "error_level": "L2",
     "seed": 60147,
@@ -1551,7 +1551,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_048_l2",
     "error_level": "L2",
     "seed": 60148,
@@ -1584,7 +1584,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_049_l2",
     "error_level": "L2",
     "seed": 60149,
@@ -1617,7 +1617,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_050_l2",
     "error_level": "L2",
     "seed": 60150,
@@ -1650,7 +1650,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_051_l2",
     "error_level": "L2",
     "seed": 60151,
@@ -1683,7 +1683,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_052_l2",
     "error_level": "L2",
     "seed": 60152,
@@ -1716,7 +1716,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_053_l2",
     "error_level": "L2",
     "seed": 60153,
@@ -1749,7 +1749,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_054_l2",
     "error_level": "L2",
     "seed": 60154,
@@ -1782,7 +1782,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_055_l2",
     "error_level": "L2",
     "seed": 60155,
@@ -1815,7 +1815,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_056_l2",
     "error_level": "L2",
     "seed": 60156,
@@ -1848,7 +1848,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_057_l2",
     "error_level": "L2",
     "seed": 60157,
@@ -1881,7 +1881,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_058_l2",
     "error_level": "L2",
     "seed": 60158,
@@ -1914,7 +1914,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_059_l2",
     "error_level": "L2",
     "seed": 60159,
@@ -1947,7 +1947,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_060_l2",
     "error_level": "L2",
     "seed": 60160,
@@ -1980,7 +1980,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_061_l3",
     "error_level": "L3",
     "seed": 60161,
@@ -2013,7 +2013,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_062_l3",
     "error_level": "L3",
     "seed": 60162,
@@ -2046,7 +2046,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_063_l3",
     "error_level": "L3",
     "seed": 60163,
@@ -2079,7 +2079,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_064_l3",
     "error_level": "L3",
     "seed": 60164,
@@ -2112,7 +2112,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_065_l3",
     "error_level": "L3",
     "seed": 60165,
@@ -2145,7 +2145,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_066_l3",
     "error_level": "L3",
     "seed": 60166,
@@ -2178,7 +2178,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_067_l3",
     "error_level": "L3",
     "seed": 60167,
@@ -2211,7 +2211,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_068_l3",
     "error_level": "L3",
     "seed": 60168,
@@ -2244,7 +2244,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_069_l3",
     "error_level": "L3",
     "seed": 60169,
@@ -2277,7 +2277,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_070_l3",
     "error_level": "L3",
     "seed": 60170,
@@ -2310,7 +2310,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_071_l3",
     "error_level": "L3",
     "seed": 60171,
@@ -2343,7 +2343,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_072_l3",
     "error_level": "L3",
     "seed": 60172,
@@ -2376,7 +2376,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_073_l3",
     "error_level": "L3",
     "seed": 60173,
@@ -2409,7 +2409,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_074_l3",
     "error_level": "L3",
     "seed": 60174,
@@ -2442,7 +2442,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_075_l3",
     "error_level": "L3",
     "seed": 60175,
@@ -2475,7 +2475,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_076_l3",
     "error_level": "L3",
     "seed": 60176,
@@ -2508,7 +2508,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_077_l3",
     "error_level": "L3",
     "seed": 60177,
@@ -2541,7 +2541,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_078_l3",
     "error_level": "L3",
     "seed": 60178,
@@ -2574,7 +2574,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_079_l3",
     "error_level": "L3",
     "seed": 60179,
@@ -2607,7 +2607,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_080_l3",
     "error_level": "L3",
     "seed": 60180,
@@ -2640,7 +2640,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_081_l4",
     "error_level": "L4",
     "seed": 60181,
@@ -2673,7 +2673,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_082_l4",
     "error_level": "L4",
     "seed": 60182,
@@ -2706,7 +2706,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_083_l4",
     "error_level": "L4",
     "seed": 60183,
@@ -2739,7 +2739,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_084_l4",
     "error_level": "L4",
     "seed": 60184,
@@ -2772,7 +2772,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_085_l4",
     "error_level": "L4",
     "seed": 60185,
@@ -2805,7 +2805,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_086_l4",
     "error_level": "L4",
     "seed": 60186,
@@ -2838,7 +2838,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_087_l4",
     "error_level": "L4",
     "seed": 60187,
@@ -2871,7 +2871,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_088_l4",
     "error_level": "L4",
     "seed": 60188,
@@ -2904,7 +2904,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_089_l4",
     "error_level": "L4",
     "seed": 60189,
@@ -2937,7 +2937,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_090_l4",
     "error_level": "L4",
     "seed": 60190,
@@ -2970,7 +2970,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_091_l4",
     "error_level": "L4",
     "seed": 60191,
@@ -3003,7 +3003,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_092_l4",
     "error_level": "L4",
     "seed": 60192,
@@ -3036,7 +3036,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_093_l4",
     "error_level": "L4",
     "seed": 60193,
@@ -3069,7 +3069,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_094_l4",
     "error_level": "L4",
     "seed": 60194,
@@ -3102,7 +3102,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_095_l4",
     "error_level": "L4",
     "seed": 60195,
@@ -3135,7 +3135,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_096_l4",
     "error_level": "L4",
     "seed": 60196,
@@ -3168,7 +3168,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_097_l4",
     "error_level": "L4",
     "seed": 60197,
@@ -3201,7 +3201,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_098_l4",
     "error_level": "L4",
     "seed": 60198,
@@ -3234,7 +3234,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_099_l4",
     "error_level": "L4",
     "seed": 60199,
@@ -3267,7 +3267,7 @@
     "iono_shell_m": 350000.0
   },
   {
-    "interface_version": "0.1-draft",
+    "interface_version": "1.0",
     "case_id": "g4a_100_l4",
     "error_level": "L4",
     "seed": 60200,

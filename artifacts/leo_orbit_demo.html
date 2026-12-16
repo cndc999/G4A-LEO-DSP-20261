@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEO Satellite Positioning | Project 5 - L0 Simulation</title>
+<title>LEO Satellite Positioning | Topic 4 - L0 Simulation</title>
 <style>
 :root{color-scheme:dark;--bg:#070d1e;--card:#0c1731;--edge:#26375d;--ink:#eef5ff;--muted:#9fb1cf;--cyan:#55e9ec;--gold:#ffc969;--green:#82ecaa}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% -10%,#19345c 0,#070d1e 48%);font-family:Inter,'Segoe UI',Arial,sans-serif;color:var(--ink)}
@@ -21,7 +21,7 @@ footer{margin:17px 1px 0;color:#788eae;font-size:11px;line-height:1.5}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.sceneWrap{height:380px}}@media(max-width:520px){.wrap{width:97%;padding:12px 0}.panel{padding:12px}.metrics{gap:6px}.metric{padding:10px 8px}.chain{grid-template-columns:1fr 1fr 1fr}.chartWrap{height:215px}}
 </style></head>
 <body><main class="wrap">
-<header><div><div class="eyebrow">DIGITAL SIGNAL PROCESSING · PROJECT 5 · PHASE 1</div><h1>ĐỊNH VỊ BẰNG VỆ TINH LEO</h1><p class="sub">Mô phỏng quỹ đạo tròn do Python tự sinh, tín hiệu Doppler thay đổi theo thời gian, ước lượng tần số từ mẫu I/Q và định vị máy thu trên mặt đất.</p></div><div class="badge">L0 • SYNTHETIC BASELINE • OFFLINE HTML</div></header>
+<header><div><div class="eyebrow">DIGITAL SIGNAL PROCESSING · TOPIC 4 · PHASE 1</div><h1>ĐỊNH VỊ BẰNG VỆ TINH LEO</h1><p class="sub">Mô phỏng quỹ đạo tròn do Python tự sinh, tín hiệu Doppler thay đổi theo thời gian, ước lượng tần số từ mẫu I/Q và định vị máy thu trên mặt đất.</p></div><div class="badge">L0 • SYNTHETIC BASELINE • OFFLINE HTML</div></header>
 <div class="grid">
 <section class="panel orbitpanel"><h2>01 · Chuyển động vệ tinh theo ECEF</h2><div class="sceneWrap"><canvas id="globe"></canvas><div class="sceneTag"><strong>CHÚ GIẢI</strong><br>🟢 Máy thu mặt đất (cố định)<br><span style="color:#55e9ec">●</span> Vệ tinh LEO (di chuyển)<br><span style="color:#ffc969">—</span> Đường ngắm vệ tinh → máy thu<br><small>Quỹ đạo dùng dữ liệu <code>ephemeris.csv</code> của Python.<br>Độ cao vẽ phóng đại 3× cho dễ quan sát. Kéo để xoay.</small></div></div></section>
 <section class="panel"><h2>02 · Thông số thời gian thực</h2><div class="metrics">
@@ -37,7 +37,7 @@ footer{margin:17px 1px 0;color:#788eae;font-size:11px;line-height:1.5}
 <section class="panel full"><h2>03 · Đường cong Doppler trong một lần vệ tinh bay qua</h2><div class="chartWrap"><canvas id="dopplerChart"></canvas></div><div class="legend"><span><i class="dot" style="background:#55e9ec"></i>Doppler lý thuyết (chỉ để minh họa/chấm điểm)</span><span><i class="dot" style="background:#ffc969"></i>Doppler ước lượng từ I/Q (FFT + de-chirp)</span><span><i class="dot" style="background:#81edaa"></i>Mốc thời gian hiện tại</span></div>
 <div class="controls"><button id="play" class="btn">⏸ Tạm dừng</button><button id="reset" class="btn small">↺ Về đầu</button><span class="controlLabel">Tốc độ</span><select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="20" selected>20×</option><option value="60">60×</option><option value="120">120×</option></select><input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Tua thời gian"><output class="clock" id="counter">00:00 / 00:00</output></div>
 <div class="note">Mô phỏng này là hình ảnh tương tác, <strong>không phải vệ tinh thật hay dữ liệu GNSS thực tế</strong>. Một pass, một vệ tinh, máy thu tĩnh, quỹ đạo tròn 550 km, nghiêng 53°, tần số mang 137,5 MHz. Máy thu có độ cao và vùng prior đã biết để giới hạn nghiệm định vị.</div>
-</section></div><footer>Team 04 · Project 5 LEO · Python reference baseline v0.1-draft · Không cần Internet. Nguồn dữ liệu: generator Python và file output/truth của case L0. Kết quả chỉ chứng minh một kịch bản mô phỏng, chưa phải kiểm chứng hiệu năng thực tế.</footer>
+</section></div><footer>Team 4A · Topic 4 LEO · Python reference baseline v1.0 · Không cần Internet. Nguồn dữ liệu: generator Python và file output/truth của case L0. Kết quả chỉ chứng minh một kịch bản mô phỏng, chưa phải kiểm chứng hiệu năng thực tế.</footer>
 </main>
 <script>
 'use strict';

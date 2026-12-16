@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 def test_config_and_template_paths():
     cfg=json.loads((ROOT/'configs'/'baseline_L0.json').read_text())
     assert cfg['error_level']=='L0'
-    assert cfg['interface_version']=='0.1-draft'
+    assert cfg['interface_version']=='1.0'
     assert cfg['fs_hz']==8000
     assert (ROOT/'src'/'data_generator'/'generate.py').is_file()
 

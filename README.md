@@ -1,4 +1,4 @@
-# DSP Project 5 | LEO Satellite Positioning | Team 4A
+# DSP Topic 4 | LEO Satellite Positioning | Team 4A
 
 A complete, readable **Python** implementation in the **original university repository template**. The default algorithm has an L0 baseline and a Phase-2 research path. Python is permitted by the instructor.
 

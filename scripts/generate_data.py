@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create a repeatable L0-L4 case with the shared Project 5 folder structure.
+"""Create a repeatable L0-L4 case with the shared Topic 4 folder structure.
 
 Usage, from repository root:
     python scripts/generate_data.py --validate

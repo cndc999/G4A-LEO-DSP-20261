@@ -1,8 +1,8 @@
 project:
-  name: "LEO Satellite Positioning - DSP Project 5"
+  name: "LEO Satellite Positioning - DSP Topic 4"
   group_id: "4A"
   topic: "LEO Satellite Positioning"
-  interface_version: "0.1-draft"   # Internal proposal; approval pending
+  interface_version: "1.0"   # Agreed by 4A and 4B on 2026-12-08
 
 runtime:
   language: "Python 3.11+"
@@ -14,9 +14,9 @@ data:
   sampling_rate_hz: 8000
   units: "SI; ECEF/WGS-84; Hz, s, m, m/s; degrees for *_deg"
   baseline_generator_command: "python scripts/generate_data.py --validate"
-  advanced_generator_command: "Not implemented: L1-L4 are Phase 2 extensions"
+  advanced_generator_command: "python scripts/run_phase2.py --config configs/phase2_L1.json --mode generate   # L1..L4"
 
 evaluation:
-  command: "Not included in generator-only pack"
+  command: "python scripts/run_phase2.py --config configs/baseline_L0.json --mode all   # generate, validate, run algorithm, evaluate"
   primary_metric: "position_error_horizontal_m"
   higher_is_better: false

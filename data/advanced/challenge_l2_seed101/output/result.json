@@ -14,7 +14,7 @@
   "nfev": 7,
   "start": "prior",
   "prior_dist_m": 21237.12610558355,
-  "interface_version": "0.1-draft",
+  "interface_version": "1.0",
   "n_used": 489,
   "n_total": 490,
   "runtime_s": 0.6114410109998971,

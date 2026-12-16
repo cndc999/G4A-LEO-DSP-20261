@@ -1,6 +1,6 @@
-# LEO Phase 1 — Hướng dẫn giao bộ dữ liệu cho ba nhóm (Team 4A)
+# LEO Phase 1 — Hướng dẫn giao bộ dữ liệu giữa hai nhóm 4A và 4B (Team 4A)
 
-> **Bản minh họa interface 0.1-draft**, sinh từ baseline Python L0, không phải bằng chứng đã được thầy hoặc hai nhóm khác phê duyệt. Sản phẩm này bám cấu trúc đúng `DSP-G4A-20261-main.zip` mà thầy cung cấp.
+> **Interface 1.0**, đã được nhóm 4A và 4B thống nhất ngày 08/12/2026 (`logs/meetings/meeting-2026-12-08.md`). Dữ liệu mẫu sinh từ baseline Python L0. Sản phẩm này bám cấu trúc đúng `DSP-G4A-20261-main.zip` mà thầy cung cấp.
 
 ## 1. Đặt file vào đâu trong template?
 
@@ -11,7 +11,7 @@ DSP-G4A-20261-main/                       # repo template của thầy
 │   └── baseline_L0.json                   # tham số sinh một case
 ├── docs/
 │   ├── data-model.md                      # mô hình baseline L0
-│   ├── interface.md                       # hợp đồng dữ liệu 3 nhóm
+│   ├── interface.md                       # hợp đồng dữ liệu 2 nhóm
 │   ├── usage.md                           # lệnh chạy
 │   └── INTERTEAM_DATA_GUIDE_VI.md         # tài liệu đang đọc
 ├── src/
@@ -87,7 +87,7 @@ Lệnh này tạo `data/baseline/base_L0_seed202/` thay vì ghi đè case mẫu 
 | Tham số | Giá trị |
 |---|---|
 | `case_id` | `base_L0` |
-| `interface_version` | `0.1-draft` (đề xuất Team 4A) |
+| `interface_version` | `1.0` (4A và 4B thống nhất 08/12/2026) |
 | Vệ tinh | 1 LEO quỹ đạo tròn, độ cao 550 km, inclination 53° |
 | Máy thu | Lat 21.0285°, Lon 105.8542°, WGS-84 ellipsoidal h = 0 m (truth only) |
 | Tần số phát | `fc_hz = 137500000` |
@@ -152,7 +152,7 @@ Dùng `data/tests/iq_preview_first_24_samples.csv` để xem vài mẫu bằng E
 
 **Không chia sẻ truth của case bí mật trước khi chấm cross-test.** Gói Full chỉ dùng làm ví dụ công khai để thống nhất interface.
 
-## 8. Những chỗ ba nhóm vẫn phải thống nhất
+## 8. Những chỗ hai nhóm vẫn phải thống nhất
 
 1. Chốt chính thức L0 model và các thông số `fc`, `fs`, AWGN, elevation mask; có cho đổi vị trí máy thu và prior theo từng case không.
 2. Chốt `iq.bin` là đầu vào **bắt buộc** (giữ phần DSP ở thuật toán) hay cho phép giao thêm chuỗi Doppler `f_hat`.
@@ -160,4 +160,4 @@ Dùng `data/tests/iq_preview_first_24_samples.csv` để xem vài mẫu bằng E
 4. Chốt output và evaluator: horizontal error, 3D error, Doppler RMSE, runtime, validation; định nghĩa điều kiện success.
 5. Chốt quy trình trao dữ liệu và không làm lộ `truth/` trong chấm điểm.
 
-> **Không nhầm lẫn:** Agreement là chuẩn chung được đề xuất; code Python là implementation của riêng Team 4A. Chỉ ghi 'đã được cả ba nhóm và thầy phê duyệt' khi thực tế có biên bản/xác nhận.
+> **Không nhầm lẫn:** Agreement là chuẩn chung được đề xuất; code Python là implementation của riêng Team 4A. Chỉ ghi 'đã được cả hai nhóm và thầy phê duyệt' khi thực tế có biên bản/xác nhận.

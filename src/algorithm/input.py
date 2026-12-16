@@ -21,7 +21,7 @@ def read_case_input(case_dir: Path) -> tuple[dict, np.ndarray, np.ndarray]:
     folder = Path(case_dir)/"input"
     meta = json.loads((folder/"meta.json").read_text(encoding="utf-8"))
     assert all(key in meta for key in REQUIRED)
-    assert meta["interface_version"] == "0.1-draft"
+    assert meta["interface_version"] == "1.0"
     assert meta["iq_format"] == "complex64_le_interleaved_iq"
     assert meta["ephemeris_frame"] == "ECEF_WGS84"
     assert meta["time_origin"] == "first_iq_sample_receive_time_s"

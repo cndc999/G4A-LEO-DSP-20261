@@ -1,3 +1,4 @@
-# Slides
+# Slides / poster
 
-Place the presentation slides and, if available, the exported PDF here.
+The instructor asked for a single **A3 poster** instead of presentation slides.
+Place the A3 poster source and its exported PDF here.

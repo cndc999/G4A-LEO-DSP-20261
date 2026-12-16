@@ -1,12 +1,12 @@
-# PHASE 1 AGREEMENT - PROJECT 5: LEO Satellite Positioning
+# PHASE 1 AGREEMENT - TOPIC 4: LEO Satellite Positioning
 
-**Document ID:** LEO-P5-AG-0.1  
-**Status:** PROPOSAL FOR THREE-TEAM REVIEW; NOT YET APPROVED  
-**Prepared by:** Team 04, for discussion with the other two LEO teams  
+**Document ID:** LEO-T4-AG-1.0  
+**Status:** L0 BASELINE AND INTERFACE 1.0 AGREED BY TEAMS 4A AND 4B (2026-12-08); PYTHON APPROVED BY INSTRUCTOR (2026-12-09)  
+**Prepared by:** Team 4A, agreed with team 4B  
 **Date:** 2026-12-08  
 **Source of course requirements:** *0 - Introduction.pdf*, especially slides 8-11 and 19.
 
-> Implementation language proposed by Team 04: Python. The team has already discussed the language choice with the instructor; record the instructor's exact permission/conditions in the sign-off minutes. The data format deliberately remains language-neutral so other teams can cross-test using Python or MATLAB.
+> Implementation language: Python. The instructor approved Python on 2026-12-09 with no additional conditions (`logs/meetings/meeting-2026-12-09.md`). The data format deliberately remains language-neutral so other teams can cross-test using Python or MATLAB.
 
 ## 1. Objective and Phase 1 deliverables
 
@@ -20,11 +20,11 @@ A single artificial LEO satellite transmits an unmodulated complex-baseband tone
 
 One-pass Doppler positioning can be ambiguous (roughly mirror solutions around the ground track). **Known height and a coarse prior are explicitly part of the baseline; this limits the scope of the positioning claim.** Prior center must not equal true position by construction.
 
-## 3. Baseline Data Model: L0 (team 04 proposal)
+## 3. Baseline Data Model: L0 (agreed 2026-12-08)
 
-| Parameter | Symbol / field | Proposed L0 value | Notes |
+| Parameter | Symbol / field | L0 value | Notes |
 |---|---|---|---|
-| Carrier frequency | `fc_hz` | 137500000 Hz | Team 04 internal agreement, to be approved |
+| Carrier frequency | `fc_hz` | 137500000 Hz | Agreed by 4A and 4B |
 | Complex sample frequency | `fs_hz` | 8000 samples/s | IQ, signed frequency in (-fs/2, fs/2) |
 | Satellite orbit | `h_sat_m`, `inc_deg` | Circular Keplerian; 550000 m; 53 deg | Earth rotation modeled; synthetic, no TLE/SGP4 |
 | Satellite count | -- | 1 | One continuous pass |
@@ -43,7 +43,7 @@ One-pass Doppler positioning can be ambiguous (roughly mirror solutions around t
 | Initial observation time | `t0_utc` | ISO 8601 UTC string | `t_s=0` is receipt time of first IQ sample |
 | Random seed | -- | Fixed per test case | Stored in truth/test manifest, never required by solver |
 
-Numeric values above are taken from Team 04's `agreement/baseline_model.md` and `src/data_generator/default_config.m`, with L0-only scope. They are **proposed**, not a teacher-approved contract.
+Numeric values above are taken from Team 4A's `agreement/baseline_model.md`, with L0-only scope. They were agreed by teams 4A and 4B on 2026-12-08 (`logs/meetings/meeting-2026-12-08.md`).
 
 ## 4. DSP, geometry and sign conventions
 
@@ -68,7 +68,7 @@ phi[n]  = 2*pi/fs * sum_{k=0}^{n} f_inst[k]     [rad]
 
 ## 5. Versioned interface: case package
 
-**Draft interface version:** `0.1-draft`. Do not relabel this as approved until all three teams and the instructor sign off.
+**Interface version:** `1.0`, agreed by teams 4A and 4B on 2026-12-08. Any change to fields or semantics requires a new version agreed by both teams.
 
 ```
 <case_id>/
@@ -108,7 +108,7 @@ t_s,x_m,y_m,z_m,vx_mps,vy_mps,vz_mps
 
 ```json
 {
-  "interface_version": "0.1-draft",
+  "interface_version": "1.0",
   "case_id": "base_L0",
   "error_level": "L0",
   "fc_hz": 137500000.0,
@@ -181,9 +181,9 @@ Equivalent MATLAB wrapper is permitted if instructor requires MATLAB. **Both var
 - Algorithm produces finite latitude and longitude and valid status; failures counted (not silently omitted).
 - **Fairness:** no reader of ground truth in algorithm code and no generation-specific hidden parameters read by the solver. A 50 km prior is part of the approved problem definition, not a secret shortcut; report its effect and test sensitivity if possible.
 
-**Evaluation procedure:** generator creates case with a recorded seed -> validator checks input and physics -> algorithm runs using only input -> evaluator unlocks truth -> computes metrics -> publishes metrics and logs. Each of the three teams runs its algorithm on each of the other two teams' eligible cases. Keep generator-independent and solver-independent seeds.
+**Evaluation procedure:** generator creates case with a recorded seed -> validator checks input and physics -> algorithm runs using only input -> evaluator unlocks truth -> computes metrics -> publishes metrics and logs. Each team (4A, 4B) runs its algorithm on the other team's eligible cases. Keep generator-independent and solver-independent seeds.
 
-**Provisional acceptance:** for Phase 1, ability to parse, process and report valid metrics on L0 is the essential functional baseline. No numeric accuracy pass/fail threshold has been imposed by the instructor's slides; three teams should agree on a target if needed (proposed target for synthetic L0: horizontal error below 100 m on a specified set of seeds and geometry cases, to be validated empirically).
+**Provisional acceptance:** for Phase 1, ability to parse, process and report valid metrics on L0 is the essential functional baseline. No numeric accuracy pass/fail threshold has been imposed by the instructor's slides; teams 4A and 4B should agree on a target if needed (proposed target for synthetic L0: horizontal error below 100 m on a specified set of seeds and geometry cases, to be validated empirically).
 
 ## 7. Phase 1 / Phase 2 boundary and planned extensions
 
@@ -192,32 +192,31 @@ Equivalent MATLAB wrapper is permitted if instructor requires MATLAB. **Both var
 - **Beyond L0:** L1 amplitude varies with slant range, L2 oscillator bias/drift, L3 ephemeris perturbations, L4 ionosphere; then multi-pass/multi-satellite, TLE+SGP4, filters and Monte Carlo. Each advanced behavior MUST be declared, not silently mixed into L0.
 - HTML animation is a **presentation tool**, not a measurement source and not a replacement for DSP/positioning evaluation.
 
-## 8. Decisions to ratify with three teams and instructor
+## 8. Decisions (teams 4A, 4B and instructor)
 
-| Decision | Team 04 proposal | Final agreement/status |
+| Decision | Team 4A proposal | Final agreement/status |
 |---|---|---|
-| Language | Python 3.11+; neutral protocol; record any conditions from the instructor discussion | **RECORD IN MEETING MINUTES** |
-| L0 model | 1 synthetic circular satellite, 550 km, 53 deg, stationary receiver at known height | **OPEN** |
-| Carrier / I/Q fs | 137.5 MHz, complex 8 kHz | **OPEN** |
-| L0 geometry | mask 10 deg; max elevation 60 deg, east pass | **OPEN** |
-| Signal delivered | Raw complex IQ + ECEF ephemeris | **OPEN** |
-| Initial prior | Coarse location within 50 km; center is not the truth | **OPEN** |
-| Clock | Truth zero at L0, solver may jointly estimate c0/c1 | **OPEN** |
-| Signal noise | CN0 49.0309 dB-Hz (10 dB band SNR) | **OPEN** |
-| Light-time | Use 3 fixed-point iterations and same model in solver | **OPEN** |
-| Time/coordinates | receive-relative seconds; ECEF SI; WGS84 geographic outputs | **OPEN** |
-| Interface | IQ binary + CSV + JSON, version 0.1-draft | **OPEN** |
+| Language | Python 3.11+; neutral protocol; record any conditions from the instructor discussion | **AGREED 2026-12-09** (instructor), `logs/meetings/meeting-2026-12-09.md` |
+| L0 model | 1 synthetic circular satellite, 550 km, 53 deg, stationary receiver at known height | **AGREED 2026-12-08** |
+| Carrier / I/Q fs | 137.5 MHz, complex 8 kHz | **AGREED 2026-12-08** |
+| L0 geometry | mask 10 deg; max elevation 60 deg, east pass | **AGREED 2026-12-08** |
+| Signal delivered | Raw complex IQ + ECEF ephemeris | **AGREED 2026-12-08** |
+| Initial prior | Coarse location within 50 km; center is not the truth | **AGREED 2026-12-08** |
+| Clock | Truth zero at L0, solver may jointly estimate c0/c1 | **AGREED 2026-12-08** |
+| Signal noise | CN0 49.0309 dB-Hz (10 dB band SNR) | **AGREED 2026-12-08** |
+| Light-time | Use 3 fixed-point iterations and same model in solver | **AGREED 2026-12-08** |
+| Time/coordinates | receive-relative seconds; ECEF SI; WGS84 geographic outputs | **AGREED 2026-12-08** |
+| Interface | IQ binary + CSV + JSON, version 1.0 | **AGREED 2026-12-08** |
 | Evaluator | Horizontal/3D position error, Doppler RMSE, validity checks | **OPEN** |
 | Required thresholds | Functional scoring first; optional <=100 m L0 target | **OPEN** |
-| Cross-test | All three teams exchange cases in agreed format | **OPEN** |
+| Cross-test | Teams 4A and 4B exchange cases in agreed format | **OPEN** |
 
 ## 9. Review and sign-off
 
-- Team 04 representative: __________________  Date: __________
-- LEO team B representative: _______________  Date: __________
-- LEO team C representative: _______________  Date: __________
+- Team 4A representative: Dam The Anh  Date: 2026-12-08
+- Team 4B representative: _______________  Date: 2026-12-08
 - Instructor approval (name/signature, or link to a recorded decision): __________________  Date: __________
-- Approved interface version: __________________
-- Approval evidence (minutes, issue, commit, document): __________________
+- Approved interface version: 1.0 (teams 4A and 4B)
+- Approval evidence (minutes, issue, commit, document): `logs/meetings/meeting-2026-12-08.md`, `logs/meetings/meeting-2026-12-09.md`
 
-**Until all approvals are recorded, this document remains a proposed agreement, not an approved inter-team standard.**
+**The L0 baseline and interface 1.0 are agreed between 4A and 4B. Instructor approval of the full agreement, the evaluator thresholds and the cross-test procedure are still open.**

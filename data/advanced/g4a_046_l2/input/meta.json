@@ -1,5 +1,5 @@
 {
-  "interface_version": "0.1-draft",
+  "interface_version": "1.0",
   "case_id": "g4a_046_l2",
   "error_level": "L2",
   "fc_hz": 137500000.0,

@@ -1,4 +1,4 @@
-# TÓM TẮT AGREEMENT CHO BUỔI HỌP – PROJECT 5 LEO
+# TÓM TẮT AGREEMENT CHO BUỔI HỌP – TOPIC 4 LEO
 
 **Trạng thái:** BẢN ĐỀ XUẤT NHÓM 04 – CHƯA CHỐT VỚI HAI NHÓM CÒN LẠI VÀ THẦY.  
 **Ngày chuẩn bị:** 08/12/2026.  

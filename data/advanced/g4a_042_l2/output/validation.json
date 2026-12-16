@@ -2,7 +2,7 @@
   "valid": true,
   "case_id": "g4a_042_l2",
   "error_level": "L2",
-  "interface_version": "0.1-draft",
+  "interface_version": "1.0",
   "num_samples": 2367415,
   "duration_s": 295.92675,
   "prior_truth_distance_m": 26577.04281068257,

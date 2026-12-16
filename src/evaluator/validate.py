@@ -36,7 +36,7 @@ def validate_case(case_dir: Path, *, save_report: bool = True) -> dict:
     meta = json.loads((input_dir / "meta.json").read_text(encoding="utf-8"))
     truth = json.loads((truth_dir / "ground_truth.json").read_text(encoding="utf-8"))
     assert all(key in meta for key in REQUIRED_META)
-    assert meta["interface_version"] == "0.1-draft"
+    assert meta["interface_version"] == "1.0"
     assert meta["error_level"] in LEVELS
     assert meta["iq_format"] == "complex64_le_interleaved_iq"
     assert meta["ephemeris_frame"] == "ECEF_WGS84"
