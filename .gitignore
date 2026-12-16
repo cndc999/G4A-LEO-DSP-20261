@@ -25,3 +25,6 @@ tmp/
 temp/
 *.tmp
 
+
+# Large generated IQ recordings (regenerate with scripts/)
+iq.bin
