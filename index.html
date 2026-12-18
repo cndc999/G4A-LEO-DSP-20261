@@ -12,6 +12,103 @@
 @media(max-width:1160px){.app{grid-template-columns:218px minmax(0,1fr)}.page{padding:22px}.topbar,.controlbar{padding-left:22px;padding-right:22px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.app{display:block}.sidebar{display:none}.mobile-nav{display:block;min-width:0;width:100%;border:1px solid var(--line);border-radius:7px;padding:8px;background:white;color:var(--ink)}.topbar{height:auto;min-height:58px;padding:12px 16px;flex-wrap:wrap}.topbar .trail{display:none}.topbar .stamp{display:none}.controlbar{padding:10px 15px;gap:10px}.controlbar label{font-size:10px}.levelgroup button{padding:5px 12px}.page{padding:18px 14px 30px}.hero{padding:22px 19px}.page-header{align-items:flex-start;flex-direction:column;gap:8px}.grid.split,.grid.two,.grid.three{grid-template-columns:1fr}.grid.four{gap:9px}.card{padding:14px}.plot-frame{padding:9px}.metric{padding:11px}.metric .value{font-size:20px}.control-time{width:100%;flex:auto;min-width:0}.flow .node{min-width:90px}.stats-strip{grid-template-columns:1fr}.formula{font-size:14px}.footer-nav button{padding:8px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* ---- Visual theme v2: same layout and flow, refined surface ---- */
+:root{--ink:#0f1f33;--muted:#566a80;--line:#e3e9f0;--line-strong:#d2dce6;--canvas:#f5f7fa;--surface-2:#f9fbfc;--navy:#0b2340;--blue:#1d63c9;--blue-soft:#eaf1fc;--teal:#0d8a80;--teal-soft:#e6f5f3;--orange:#d9731c;--violet:#6e56c2;--red:#c9414f;--shadow:0 1px 2px #0f1f330a,0 4px 14px #0f1f3308;--shadow-hover:0 2px 4px #0f1f330d,0 10px 26px #0f1f3312;--radius:14px;--ease:cubic-bezier(.2,.7,.2,1)}
+body{font:15px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1{font-weight:750;letter-spacing:-1.4px}h2{font-size:27px;font-weight:720;letter-spacing:-.6px}h3{font-size:16px;font-weight:680;letter-spacing:-.15px;color:var(--ink)}
+.mono,code,pre{font-family:"Cascadia Code","JetBrains Mono",Consolas,"Liberation Mono",monospace}
+code{color:#1b4f8a;background:#edf3fb;border:1px solid #dde8f6}
+.small,.caption,.source{font-size:12.5px}.eyebrow{font-size:11.5px;letter-spacing:1.4px;color:var(--blue)}
+/* sidebar */
+.sidebar{background:linear-gradient(180deg,#fff,#fbfcfe);padding:22px 14px 18px}
+.brand{padding:0 8px 20px}.brand-icon{background:linear-gradient(145deg,#0b2340,#1d4f8a);box-shadow:0 4px 12px #0b234033;border-radius:12px}
+.nav-label{font-size:11px;letter-spacing:1.2px;padding:20px 10px 8px}
+.nav-btn{position:relative;font-size:14px;padding:9px 10px;border-radius:10px;color:#3d5168;transition:background .15s var(--ease),color .15s var(--ease)}
+.nav-btn .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#eef2f7;color:#6b8096;font-size:11.5px;flex:none;transition:background .15s var(--ease),color .15s var(--ease)}
+.nav-btn .sub{display:block;font-size:12px;font-weight:400;color:#7a8ea3;margin-top:1px}
+.nav-btn:hover{background:#f0f4f9}
+.nav-btn.active{background:var(--blue-soft);color:#123f7a;box-shadow:none}
+.nav-btn.active .n{background:var(--blue);color:#fff}
+.nav-btn.active .sub{color:#4f6f96}
+.nav-btn.done .n{background:#dfece9;color:var(--teal)}
+.sidebar-foot{font-size:12px;line-height:1.55}
+/* top + controls */
+.topbar{height:58px}.topbar .trail{font-size:13px}.topbar .stamp{font-size:11.5px;border-radius:999px;padding:5px 12px;background:var(--teal-soft);border-color:#c6e7e2}
+.controlbar{padding:11px 32px;gap:16px;background:#ffffffe6;box-shadow:0 1px 0 var(--line)}
+.controlbar label{font-size:11.5px;letter-spacing:.8px}
+.levelgroup,.segmented{background:#eef2f7;border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.levelgroup button,.segmented button{min-height:34px;padding:6px 14px;border-radius:8px;font-size:13px;color:#4a5f76;transition:background .15s var(--ease),color .15s var(--ease),box-shadow .15s var(--ease)}
+.levelgroup button:hover,.segmented button:hover{color:var(--ink);background:#ffffff8c}
+.levelgroup button.active,.segmented button.active{background:#fff;color:var(--ink);box-shadow:0 1px 3px #0f1f331f,0 0 0 1px #0f1f330a}
+.levelgroup .lv-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.play{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 14px;border-radius:9px;border:1px solid var(--line-strong);font-size:13px;white-space:nowrap;transition:background .15s var(--ease),border-color .15s var(--ease)}
+.play:hover{background:var(--blue-soft);border-color:#bcd0ee}.play svg{width:12px;height:12px;flex:none}
+.control-time input[type=range]{height:4px}
+.time-label{font-size:13px;color:var(--ink);background:#f1f4f8;border-radius:7px;padding:4px 8px;width:auto;min-width:82px;text-align:center}
+/* page */
+.page{padding:30px 36px 52px}
+.page-header{margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.page-header p{font-size:15px;line-height:1.65}
+.hero{border-radius:18px;padding:34px 36px 30px;background:radial-gradient(120% 140% at 100% 0%,#1f6d8a 0%,#123a63 45%,#0a1f3a 100%);box-shadow:0 10px 30px #0b23402e}
+.hero:after{opacity:.16}
+.hero p{font-size:16px;line-height:1.65}
+.hero .tag{border-radius:999px;padding:5px 11px;font-size:12px}
+.tag{border-radius:999px;padding:4px 10px;font-size:12px}
+.section-title{margin:30px 0 12px}
+.grid{gap:16px;margin:16px 0}
+.card{border-color:var(--line);border-radius:var(--radius);padding:20px;transition:box-shadow .2s var(--ease),border-color .2s var(--ease)}
+.card:hover{box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
+.card>.caption,.plot-frame .caption{font-size:12.5px;line-height:1.55;color:#62768b}
+.plot-frame{padding:16px 16px 12px}
+.plot-frame h3{margin:0 4px 6px;padding-bottom:9px;border-bottom:1px solid #eef2f6}
+.metric{border-radius:12px;padding:16px 18px;border-color:var(--line);position:relative;overflow:hidden}
+.metric .label{font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:#6a7d92}
+.metric .value{font-size:28px;font-weight:720;color:var(--ink);letter-spacing:-.8px;margin:4px 0 2px}
+.metric .detail{font-size:12.5px}
+.metric.accent{border-top:0;padding-top:16px}.metric.warn{border-top:0;padding-top:16px}
+.metric.accent:before,.metric.warn:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal)}
+.metric.warn:before{background:var(--orange)}
+.formula{background:linear-gradient(180deg,#f6f9fd,#f1f6fb);border:1px solid #dbe6f3;border-left:4px solid var(--blue);border-radius:10px;padding:14px 18px;color:#11365e;font-size:17px}
+.callout{border-radius:10px;padding:13px 16px;font-size:14px;line-height:1.6;background:#eef4fc;border-color:#d6e3f5;color:#244b77}
+.callout.teal{background:#ecf7f5;border-color:#cfe9e3;color:#1f5d55}.callout.warn{background:#fff6ec;border-color:#f1dcc0;color:#7f4f17}
+/* flow diagrams */
+.flow{gap:8px}
+.flow .node{background:#fff;border:1px solid var(--line-strong);color:#173a5e;border-radius:12px;padding:12px;min-height:70px;font-size:13.5px;box-shadow:0 1px 2px #0f1f330a;transition:transform .15s var(--ease),box-shadow .15s var(--ease),border-color .15s var(--ease)}
+.node small{font-size:12px;color:#62788f;margin-top:2px}
+.flow .arrow{color:#a7b7c8;font-size:0;width:16px}
+.flow .arrow:before{content:"";width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);display:block}
+.flow.vertical .arrow{transform:rotate(90deg)}
+.flow .step{display:flex;align-items:stretch;gap:8px;flex:1;min-width:126px}
+.flow .step:first-child{min-width:110px}
+.flow .step .node{flex:1;min-width:0;hyphens:none}
+.flow .step .arrow{display:grid;place-items:center;flex:none}
+.flow.vertical .step{flex-direction:column;align-items:center;width:min(100%,480px);flex:auto}
+.flow.vertical .step .node{width:100%}
+.node:hover{background:#fff;border-color:#a9c3e6;box-shadow:0 4px 12px #1d63c91a;transform:translateY(-1px)}
+.node.accent{background:var(--teal-soft);border-color:#bfe3dc;color:#0f5f57}
+.node.output{background:#fff5e8;border-color:#f0d7b3;color:#87501a}
+.node.active{box-shadow:0 0 0 2px var(--blue),0 4px 12px #1d63c926;background:var(--blue-soft)}
+.branch{border-radius:12px;background:var(--surface-2);border-color:#b9cddd;font-size:14px}
+/* tables + code */
+.tablewrap{border-radius:12px;border-color:var(--line)}
+table{font-size:13.5px}th,td{padding:10px 13px}
+th{font-size:12px;background:#f3f6fa;color:#4b6178;letter-spacing:.3px;position:sticky;top:0;z-index:1}
+tbody tr{transition:background .12s}tbody tr:hover{background:#f4f8fd}
+pre{font-size:12.5px;background:#0d1f33;border-color:#16304b;border-radius:12px;padding:15px}
+.kv>div{font-size:13.5px;padding:7px 0}
+.subcontrols label{font-size:13px}.subcontrols select{min-height:36px;border-radius:9px;border-color:var(--line-strong)}
+.file-icon{border-radius:10px;background:var(--blue-soft);color:var(--blue);font-size:11.5px}
+.file-heading p{font-size:12.5px}
+.ref{grid-template-columns:34px minmax(0,1fr);padding:15px 0}.ref .no{font-size:13px}.ref strong{font-size:14.5px}.ref p{font-size:13.5px}
+.footer-nav button{border-radius:10px;padding:10px 16px;font-size:13.5px;transition:background .15s var(--ease),border-color .15s var(--ease)}
+.footer-nav button:not(:disabled):hover{background:var(--blue-soft);border-color:#bcd0ee}
+.note-label{font-size:11.5px;border-radius:6px}.status{font-size:12px}
+.legend-row{font-size:12.5px}
+#page{animation:pagein .25s var(--ease)}
+@keyframes pagein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:1160px){.page{padding:24px}}
+@media(max-width:800px){.page{padding:18px 14px 32px}.hero{padding:24px 20px}.metric .value{font-size:22px}.controlbar{padding:10px 14px}.mobile-nav{min-height:40px;border-radius:10px}}
+@media(prefers-reduced-motion:reduce){#page{animation:none}.node:hover{transform:none}*{transition:none!important}}
 </style>
 <script>/**
 * plotly.js v3.3.1
@@ -3923,7 +4020,15 @@ const NAV=[
  ["Input","Cấu trúc đầu vào"],["Generator","Tổng hợp tín hiệu"],["Noise Lab","So sánh L0–L4"],
  ["Stage 1","Doppler estimation"],["Stage 2","Position estimation"],["Evaluator","Kết quả thực nghiệm"],["References","Tài liệu & tái lập"]
 ];
-const C={blue:"#176eaf",teal:"#008b83",orange:"#d97726",violet:"#7153a5",red:"#c04d57",gray:"#8fa2b3",ink:"#152b42",green:"#279b78"};
+const C={blue:"#1d63c9",teal:"#0d8a80",orange:"#d9731c",violet:"#6e56c2",red:"#c9414f",gray:"#8a9bb0",ink:"#0f1f33",green:"#23936f"};
+const LEVEL_COLORS=["#8a9bb0",C.blue,C.orange,C.violet,C.red];
+const FONT="Segoe UI Variable Text, Segoe UI, system-ui, -apple-system, Roboto, Arial, sans-serif";
+const AXIS={gridcolor:"#edf1f5",linecolor:"#d2dce6",zerolinecolor:"#c7d2de",tickcolor:"#d2dce6",ticks:"outside",ticklen:4,automargin:true,
+ tickfont:{size:11.5,color:"#5b6f84"},title:{font:{size:12.5,color:"#33475c"}}};
+const PLAY_ICON='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="currentColor"/></svg>';
+const PAUSE_ICON='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z" fill="currentColor"/></svg>';
+// Deep-merge the theme axis into a caller's axis so per-chart layouts keep the shared look.
+const themedAxis=a=>{if(!a)return {...AXIS};const t=typeof a.title==="string"?{text:a.title}:(a.title||{});return {...AXIS,...a,title:{...AXIS.title,...t,font:{...AXIS.title.font,...(t.font||{})}}}};
 const S={page:0,level:0,window:10,method:"phase2",compare:"previous",step:0,metric:"horiz_m",stat:"median",log:true,posZoom:true,magnify:100,showPeaks:true,spectrumZoom:true};
 let timer=null,plots=[],tasks=[],debounce=null,renderCount=0;
 const $=s=>document.getElementById(s);
@@ -3943,9 +4048,9 @@ const col=(a,j)=>a.map(x=>x[j]);
 const difference=(a,b)=>a.map((x,i)=>x-b[i]);
 const magnitude=(a,b)=>a.map((x,i)=>Math.hypot(x,b[i]));
 const modelName=r=>r.model_clock_random_walk?(r.model_ionosphere?"M3":"M1"):(r.model_ionosphere?"M2":"M0");
-const line=(x,y,name,color,extra={})=>({x,y,type:"scatter",mode:"lines",name,line:{color,width:1.9},hovertemplate:"%{y:.6g}<extra>"+name+"</extra>",...extra});
+const line=(x,y,name,color,extra={})=>({x,y,type:"scatter",mode:"lines",name,line:{color,width:2},hovertemplate:"%{y:.6g}<extra>"+name+"</extra>",...extra});
 const dots=(x,y,name,color,extra={})=>({x,y,type:"scatter",mode:"markers",name,marker:{color,size:7},...extra});
-const tmark=()=>({type:"line",xref:"x",yref:"paper",x0:w().time,x1:w().time,y0:0,y1:1,line:{color:"#cc873b",dash:"dot",width:1.5}});
+const tmark=()=>({type:"line",xref:"x",yref:"paper",x0:w().time,x1:w().time,y0:0,y1:1,line:{color:"#d9731c",dash:"dot",width:1.6}});
 const xTime={title:{text:"Receive time t (s)"},zeroline:false};
 const heatColors=[[0,"#f4f9fd"],[.2,"#c2e1ef"],[.5,"#55a9c5"],[.75,"#126b9c"],[1,"#173c6a"]];
 const heatDark=[[0,"#162842"],[.25,"#244d76"],[.5,"#1f999d"],[.78,"#84cf90"],[1,"#f8e55d"]];
@@ -3954,14 +4059,15 @@ function plot(id,traces,layout={}){
  tasks.push(()=>{
   const el=$(id); if(!el)return;
   plots.push(el);
-  const lay={autosize:true,height:parseInt(el.style.height)||295,paper_bgcolor:"#ffffff",plot_bgcolor:"#ffffff",
-   font:{family:"Segoe UI, Arial, sans-serif",size:11,color:"#4d657a"},
+  const lay={autosize:true,height:parseInt(el.style.height)||295,paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"#ffffff",
+   font:{family:FONT,size:12,color:"#4b5f74"},
    margin:{l:61,r:18,t:36,b:47},hovermode:"closest",showlegend:traces.length>1,
-   legend:{orientation:"h",x:0,y:1.13,font:{size:10},bgcolor:"rgba(255,255,255,.8)"},
-   xaxis:{gridcolor:"#e8eef4",linecolor:"#cedbe6",zerolinecolor:"#c6d4e0",automargin:true},
-   yaxis:{gridcolor:"#e8eef4",linecolor:"#cedbe6",zerolinecolor:"#c6d4e0",automargin:true},
+   legend:{orientation:"h",x:0,y:1.13,font:{size:11.5,color:"#33475c"},bgcolor:"rgba(255,255,255,0)"},
+   hoverlabel:{bgcolor:"#0f1f33",bordercolor:"#0f1f33",font:{family:FONT,size:12,color:"#ffffff"}},
    ...layout};
-  return Plotly.newPlot(el,traces,lay,{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:["lasso2d","select2d","sendDataToCloud"],toImageButtonOptions:{format:"png",scale:2}})
+  for(const k of Object.keys(lay))if(/^[xy]axis\d*$/.test(k))lay[k]=themedAxis(lay[k]);
+  if(!lay.xaxis)lay.xaxis=themedAxis();if(!lay.yaxis)lay.yaxis=themedAxis();
+  return Plotly.newPlot(el,traces,lay,{responsive:true,displaylogo:false,scrollZoom:true,displayModeBar:"hover",modeBarButtonsToRemove:["lasso2d","select2d","sendDataToCloud","autoScale2d","toggleSpikelines"],toImageButtonOptions:{format:"png",scale:2}})
    .catch(e=>{console.error("Chart "+id,e);el.textContent="Không thể hiển thị biểu đồ."});
  });
 }
@@ -3979,7 +4085,7 @@ const heading=(n,title,desc)=>`<header class="page-header"><div><div class="eyeb
 const table=(headers,rows)=>`<div class="tablewrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const kv=rows=>`<div class="kv">${rows.map(([k,v])=>`<div>${k}</div><div>${v}</div>`).join("")}</div>`;
 function jsonview(obj){const s=esc(JSON.stringify(obj,null,2)).replace(/(&quot;[^&]*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)/gi,(a,str,k,b,n)=>str?`<span class="${k?"json-key":"json-str"}">${str}</span>${k||""}`:b?`<span class="json-${b==="null"?"null":"bool"}">${b}</span>`:`<span class="json-num">${n}</span>`);return `<pre>${s}</pre>`}
-function flow(nodes,active=-1,action=""){return `<div class="flow">${nodes.map((x,i)=>`${i?'<span class="arrow">→</span>':""}<button class="node ${i===nodes.length-1?"output":i===active?"active":""}" ${action?`data-action="${action}" data-value="${i}"`:"disabled style='cursor:default'"}>${Array.isArray(x)?x[0]+`<small>${x[1]}</small>`:x}</button>`).join("")}</div>`}
+function flow(nodes,active=-1,action=""){return `<div class="flow">${nodes.map((x,i)=>`<span class="step">${i?'<span class="arrow">→</span>':""}<button class="node ${i===nodes.length-1?"output":i===active?"active":""}" ${action?`data-action="${action}" data-value="${i}"`:"disabled style='cursor:default'"}>${Array.isArray(x)?x[0]+`<small>${x[1]}</small>`:x}</button></span>`).join("")}</div>`}
 function switcher(key,choices){return `<div class="segmented">${choices.map(([value,label])=>`<button data-action="${key}" data-value="${esc(value)}" class="${String(S[key])===String(value)?"active":""}">${label}</button>`).join("")}</div>`}
 function methodSwitch(){return `<div class="subcontrols"><label>Algorithm</label>${switcher("method",[["baseline","Phase 1 · Baseline"],["phase2","Phase 2 · Advanced"]])}<span class="tag teal">${S.method==="baseline"?"FFT + De-chirp / LS":"STFT + Ridge / MAP–GLS"}</span></div>`}
 function orbitPlot(id,withShell=false,magnification=1){
@@ -4022,7 +4128,7 @@ function overview(){
 function architecture(){
  const nodes=[["01","Configuration","JSON · physical parameters",2],["02","Data Generator","Orbit + noise synthesis",4],["03","Public input","IQ, ephemeris, meta",3],["04","Stage 1","Doppler estimation",6],["05","Stage 2","Position estimation",7],["06","Evaluator","Metrics against truth",8]];
  return heading(1,"Overall system architecture","Hai thuật toán cùng sử dụng Interface 1.0. Truth được tách riêng, chỉ mở tại Evaluator.")+
- card("End-to-end data flow",`<div class="flow">${nodes.map((n,i)=>`${i?'<span class="arrow">→</span>':""}<button class="node ${i===5?"output":i===1?"accent":""}" data-page="${n[3]}"><small>${n[0]}</small>${n[1]}<small>${n[2]}</small></button>`).join("")}</div><div class="branch"><strong>Data Generator → Ground truth → Evaluator</strong><br><span class="small">Nhánh đánh giá riêng; không kết nối với Stage 1 hoặc Stage 2.</span></div>`)+
+ card("End-to-end data flow",`<div class="flow">${nodes.map((n,i)=>`<span class="step">${i?'<span class="arrow">→</span>':""}<button class="node ${i===5?"output":i===1?"accent":""}" data-page="${n[3]}"><small>${n[0]}</small>${n[1]}<small>${n[2]}</small></button></span>`).join("")}</div><div class="branch"><strong>Data Generator → Ground truth → Evaluator</strong><br><span class="small">Nhánh đánh giá riêng; không kết nối với Stage 1 hoặc Stage 2.</span></div>`)+
  grid("two",card("Phase 1 — Baseline",flow(["Raw I/Q","Coarse FFT","De-chirp + Fine FFT","Nonlinear LS","Position"])+`<p class="small">Reference implementation · cùng dữ liệu đầu vào và phép đánh giá.</p>`)+card("Phase 2 — Advanced",flow(["Raw I/Q","STFT + DP ridge","De-chirp + Fine FFT","MAP/GLS + BIC","Position"])+`<p class="small">Nuisance model selection · clock random walk · effective VTEC · consider covariance.</p>`))+
  grid("three",card("Stage 1",`<p><strong>Input:</strong> Raw I/Q.<br><strong>Output:</strong> <code>t_s, f_hat_hz, fdot_hzps, snr_db, used</code>.</p>`)+card("Stage 2",`<p><strong>Input:</strong> Doppler, ephemeris, prior, height.<br><strong>Output:</strong> <code>result.json</code>.</p>`)+card("Evaluator",`<p><strong>Input:</strong> Algorithm outputs + truth.<br><strong>Output:</strong> <code>metrics.json</code>.</p>`))+
  source("docs/interface.md · docs/algorithm.md · src/algorithm/position.py");
@@ -4308,7 +4414,7 @@ function evaluator(){
  card("Case study · "+d().meta.case_id,`<div class="splitline"><span class="tag">${l}</span><span class="tag gray">Public demo · regenerated from configs</span></div>${table(["Metric","Baseline","Advanced"],demoRows)}<p class="small">Runtime đo trong lần chạy xuất dữ liệu demo; benchmark runtime lấy nguyên CSV lịch sử.</p><div class="flow"><button class="node" data-page="3">Input files</button><span class="arrow">→</span><button class="node" data-page="5">Noise Lab</button><span class="arrow">→</span><button class="node" data-page="6">Doppler output</button><span class="arrow">→</span><button class="node output" data-page="7">Position output</button></div>`)+
  source("artifacts/phase2_map_mc6_2026-12-18.csv · scripts/analyze_map_benchmark.py · src/evaluator/evaluate.py");
  const bars=["baseline","phase2"].map((key,j)=>({type:"bar",x:LEVELS,y:LEVELS.map(L=>value(b.levels[L].metrics[S.metric],key)),name:j?"Advanced":"Baseline",marker:{color:j?C.teal:C.blue},hovertemplate:"%{x}<br>%{y:.6g} "+info.unit+"<extra>"+(j?"Advanced":"Baseline")+"</extra>"}));
- plot("benchBar",bars,{barmode:"group",xaxis:{title:"Error level"},yaxis:{title:statLabel+" "+info.label+" ("+info.unit+")",type:isLog?"log":"linear",gridcolor:"#e8eef4"},margin:{l:88,r:16,t:38,b:46},legend:{orientation:"h",y:1.12}});
+ plot("benchBar",bars,{barmode:"group",xaxis:{title:"Error level"},yaxis:{title:statLabel+" "+info.label+" ("+info.unit+")",type:isLog?"log":"linear",minorloglabels:"none",gridcolor:"#e8eef4"},margin:{l:88,r:16,t:38,b:46},legend:{orientation:"h",y:1.12}});
  plot("box",["b","m"].map((k,j)=>({type:"box",y:prop[k].map(v=>v*factor),name:j?"Advanced":"Baseline",boxpoints:"all",jitter:.25,pointpos:0,marker:{color:j?C.teal:C.blue,size:5,opacity:.7},line:{color:j?C.teal:C.blue},fillcolor:j?"#b8e5dc":"#bedbee",hovertemplate:"%{y:.6g} "+info.unit+"<extra></extra>"})),{yaxis:{title:info.label+" ("+info.unit+")",type:isLog?"log":"linear"},showlegend:false,margin:{l:75,r:20,t:20,b:45}});
  const dd=prop.difference.map(v=>v*factor);
  plot("pairedDiff",[{type:"bar",x:dd.map((_,i)=>i+1),y:dd,marker:{color:dd.map(v=>((pct?v>0:v<0)?C.teal:C.orange))},hovertemplate:"Paired case %{x}<br>Δ=%{y:.6g} "+info.unit+"<extra></extra>"}],{xaxis:{title:"Anonymized pair index",dtick:2},yaxis:{title:"Advanced − Baseline ("+info.unit+")",zeroline:true,zerolinewidth:1.4,zerolinecolor:"#516b80"},showlegend:false,margin:{l:75,r:20,t:20,b:45}});
@@ -4343,7 +4449,7 @@ function syncControls(){
  S.window=Math.min(S.window,wins.length-1);
  $("timeSlider").max=wins.length-1;$("timeSlider").value=S.window;
  $("timeValue").value=fixed(wins[S.window].time,2)+" s";
- $("play").textContent=timer?"❚❚ Pause":"▶ Play";
+ $("play").innerHTML=timer?PAUSE_ICON+"Pause":PLAY_ICON+"Play";
 }
 function render(){
  clearTimeout(debounce);
@@ -4366,9 +4472,9 @@ function selectPage(p){
 }
 function stopPlay(){if(timer){clearInterval(timer);timer=null;syncControls()}}
 function setWindow(i,delay=0){S.window=Math.max(0,Math.min(d().windows.length-1,Number(i)));syncControls();clearTimeout(debounce);if(delay)debounce=setTimeout(render,delay);else render()}
-$("nav").innerHTML=NAV.map((n,i)=>`<button class="nav-btn" data-page="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span>${n[0]}<small style="display:block;font-size:10px;font-weight:400;color:#7890a1">${n[1]}</small></span></button>`).join("");
+$("nav").innerHTML=NAV.map((n,i)=>`<button class="nav-btn" data-page="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span>${n[0]}<small class="sub">${n[1]}</small></span></button>`).join("");
 $("mobileNav").innerHTML=NAV.map((n,i)=>`<option value="${i}">${String(i+1).padStart(2,"0")} · ${n[0]} — ${n[1]}</option>`).join("");
-$("levelGroup").innerHTML=LEVELS.map((l,i)=>`<button data-level="${i}" title="${LEVEL_TITLES[i]}">${l}</button>`).join("");
+$("levelGroup").innerHTML=LEVELS.map((l,i)=>`<button data-level="${i}" title="${LEVEL_TITLES[i]}"><span class="lv-dot" style="background:${LEVEL_COLORS[i]}"></span>${l}</button>`).join("");
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");
  if(!b||b.disabled)return;
