@@ -13,16 +13,16 @@ All timestamps refer to **receive time** relative to first IQ sample.
   `fs_hz`, `num_samples`, `rx_height_m`, `prior{lat_deg,lon_deg,radius_m}`,
   `t0_utc`, `iq_format`, `ephemeris_frame`, `time_origin`, signal convention.
 
-### Signal strength: `snr_tca_db` vs C/N0
+### Signal strength: C/N0
 
-Generator configs (`configs/*.json`) set `snr_tca_db`: the SNR at closest approach
-measured over the whole complex sampling band `fs`. `meta.json` reports both
-`snr_db_over_fs_tca` (= `snr_tca_db`) and `cn0_dbhz_tca`, derived as
+Generator configs (`configs/*.json`) set `cn0_dbhz_tca` (agreed L0 value
+49.0309 dB-Hz), as the agreement specifies. `meta.json` reports `cn0_dbhz_tca`
+and, for convenience, the derived band SNR
 
-    C/N0 [dB-Hz] = SNR_band [dB] + 10*log10(fs)
+    snr_db_over_fs_tca = C/N0 [dB-Hz] - 10*log10(fs)    (49.0309 -> 10 dB at 8 kHz)
 
-e.g. `snr_tca_db = 10`, `fs = 8000 Hz` gives `C/N0 = 10 + 39.03 = 49.03 dB-Hz`,
-the agreed L0 value. C/N0 is the bandwidth-independent quantity to compare cases.
+C/N0 is the bandwidth-independent quantity to compare cases. Challenge L1 cases
+sweep `cn0_dbhz_tca` in {49.03, 43, 37, 33} dB-Hz; it is declared in `meta.json`.
 
 ## Truth: evaluator only
 

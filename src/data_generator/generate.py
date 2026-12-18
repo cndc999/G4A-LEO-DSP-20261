@@ -2,9 +2,10 @@
 
 L0: circular orbit + geometric Doppler + AWGN.
 L1: free-space amplitude variation (variable SNR).
-L2: fixed oscillator ppm offset and linear frequency drift.
+L2: oscillator ppm offset, linear drift and TCXO power-law noise (h0, h-2).
 L3: public ephemeris displaced from true orbit in RIC.
-L4: thin-shell ionospheric carrier phase-rate (simplified STEC).
+L4: thin-shell ionospheric carrier phase-rate; VTEC drifts in time and the
+    shell height / k_top differ from what a solver would assume.
 
 Levels are cumulative. Each case has its own input/, truth/, and output/.
 """
@@ -22,7 +23,7 @@ from src.common.geometry import (
 )
 from src.data_generator.phase2.errors import (
     LEVELS, amplitude_from_range, clock_frequency,
-    ionospheric_frequency, perturbed_ephemeris,
+    ionospheric_frequency, perturbed_ephemeris, tcxo_clock_noise,
 )
 
 
@@ -89,22 +90,30 @@ def generate_case(cfg: dict, case_dir: Path) -> dict:
     if stage >= LEVELS["L1"]:
         amplitude_grid = amplitude_from_range(ranges, tca_range, a_tca)
 
-    # L2: frequency offset and smooth drift. No hidden clock noise is invented.
+    # L2: frequency offset, smooth drift and TCXO random noise (h0 white FM,
+    # h-2 random-walk FM). The noise is a clock-time error dt(t); its frequency
+    # is fc*d(dt)/dt per grid step, so the synthesized phase equals 2*pi*fc*dt.
     ppm = 0.0
     drift_hzps = 0.0
+    h0 = h_m2 = 0.0
+    df_clock = np.zeros_like(tg)
     if stage >= LEVELS["L2"]:
         ppm = float(cfg.get("clock_ppm", np.random.default_rng(seed+202).uniform(-2, 2)))
         drift_hzps = float(cfg.get("clock_drift_hzps", 0.0))
-    df_clock = clock_frequency(tg, fc, ppm, drift_hzps)
-    if stage < LEVELS["L2"]:
-        df_clock = np.zeros_like(tg)
+        h0, h_m2 = float(cfg.get("clock_h0", 0.0)), float(cfg.get("clock_h_m2", 0.0))
+        df_clock = clock_frequency(tg, fc, ppm, drift_hzps)
+        if h0 > 0 or h_m2 > 0:
+            clock_dt = tcxo_clock_noise(tg, h0, h_m2, np.random.default_rng(seed+404))
+            df_clock = df_clock + fc*np.append(np.diff(clock_dt)/dt_f, 0.0)
 
     # L4: model one thin shell; this is not an IRI/GNSS-TEC measurement.
     df_iono = np.zeros_like(tg)
+    vtec_rate = float(cfg.get("vtec_rate_tecu_per_s", 0.0))
     if stage >= LEVELS["L4"]:
         elevation = elevation_deg(orbit, t_start+tg, receiver, lat, lon)
+        vtec = float(cfg.get("vtec_tecu", 30.0)) + vtec_rate*(tg - 0.5*tg[-1])
         df_iono, _ = ionospheric_frequency(
-            tg, elevation, fc, float(cfg.get("vtec_tecu", 30.0)),
+            tg, elevation, fc, vtec,
             float(cfg.get("k_top", 0.7)), float(cfg.get("iono_shell_m", 350_000.0)),
         )
 
@@ -115,9 +124,10 @@ def generate_case(cfg: dict, case_dir: Path) -> dict:
     if max_frequency >= 0.45*fs:
         raise ValueError("Signal would alias; increase fs or reduce the clock offset")
 
+    # Agreement section 4: N0 = A^2/10^(C/N0/10), E|w|^2 = N0*fs (complex samples).
     # The AWGN is circular complex Gaussian: w = sqrt(sigma^2/2)*(N1+j*N2).
-    snr_tca_linear = 10.0**(float(cfg["snr_tca_db"])/10.0)
-    sigma2 = a_tca**2 / snr_tca_linear
+    cn0_dbhz = float(cfg["cn0_dbhz_tca"])
+    sigma2 = a_tca**2 / 10.0**(cn0_dbhz/10.0) * fs
     noise_rng = np.random.default_rng(seed)
     block_length = int(fs)
     phase = 0.0
@@ -156,7 +166,13 @@ def generate_case(cfg: dict, case_dir: Path) -> dict:
     dt_truth = float(cfg["truth_doppler_dt_s"])
     truth_t = np.arange(int(np.ceil(duration/dt_truth))+1)*dt_truth
     true_geo = np.interp(truth_t, tg, f_geo)
-    true_inst = np.interp(truth_t, tg, f_inst)
+    # f_inst is reported as the mean frequency over each truth interval (phase
+    # difference / time): with white-FM clock noise a point sample is ill-defined.
+    # Trapezoid rule matches the linear interpolation used for the IQ phase.
+    phase_cycles = np.concatenate([[0.0], np.cumsum(0.5*(f_inst[1:]+f_inst[:-1]))*dt_f])
+    half = 0.5*dt_truth
+    t_lo, t_hi = np.clip(truth_t-half, 0, tg[-1]), np.clip(truth_t+half, 0, tg[-1])
+    true_inst = (np.interp(t_hi, tg, phase_cycles) - np.interp(t_lo, tg, phase_cycles)) / (t_hi-t_lo)
     np.savetxt(
         truth_dir / "truth_doppler.csv",
         np.column_stack([truth_t, true_geo, true_inst]),
@@ -170,8 +186,8 @@ def generate_case(cfg: dict, case_dir: Path) -> dict:
         "t0_utc": cfg["t0_utc"], "rx_height_m": h,
         "prior": select_prior(cfg, lat, lon, h),
         "el_mask_deg": float(cfg["el_mask_deg"]),
-        "cn0_dbhz_tca": float(cfg["snr_tca_db"]+10*np.log10(fs)),
-        "snr_db_over_fs_tca": float(cfg["snr_tca_db"]),
+        "cn0_dbhz_tca": cn0_dbhz,
+        "snr_db_over_fs_tca": float(cn0_dbhz-10*np.log10(fs)),
         "iq_format": "complex64_le_interleaved_iq",
         "ephemeris_frame": "ECEF_WGS84",
         "time_origin": "first_iq_sample_receive_time_s",
@@ -184,9 +200,11 @@ def generate_case(cfg: dict, case_dir: Path) -> dict:
         "el_max_deg": peak_elevation, "duration_s": duration,
         "clock_offset_hz": float(fc*ppm*1e-6),
         "clock_drift_hzps": drift_hzps,
+        "clock_h0": h0, "clock_h_m2": h_m2,
         "ephemeris_ric_offset_m": offsets.tolist(),
         "vtec_tecu": float(cfg.get("vtec_tecu", 0.0)) if stage >= 4 else 0.0,
         "k_top": float(cfg.get("k_top", 0.0)) if stage >= 4 else 0.0,
+        "vtec_rate_tecu_per_s": vtec_rate if stage >= 4 else 0.0,
         "iono_shell_m": float(cfg.get("iono_shell_m", 350_000.0)),
         "orbit": {
             "a_m": orbit.a_m, "n_radps": orbit.n_radps,

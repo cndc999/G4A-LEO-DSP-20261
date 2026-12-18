@@ -14,7 +14,7 @@
   "rx_lon_deg": 105.8542,
   "rx_h_m": 0.0,
   "prior_radius_m": 50000.0,
-  "snr_tca_db": 10.0,
+  "cn0_dbhz_tca": 49.0309,
   "a_tca": 1.0,
   "t0_utc": "2026-12-08T00:00:00Z",
   "ephemeris_dt_s": 1.0,

@@ -51,17 +51,17 @@ PUBLIC_COLUMNS = (
     "duration_s",
     "num_samples",
     "iq_bytes",
-    "snr_tca_db",
+    "cn0_dbhz_tca",
 )
 
-# 2. SELECT 10 CASES FROM EACH ERROR LEVEL
+# 2. SELECT CASES_PER_LEVEL CASES FROM EACH ERROR LEVEL
 
 def select_cases(plan: list[dict]) -> list[dict]:
     """
-    Select 10 scenarios for each level L0-L4.
+    Select CASES_PER_LEVEL scenarios for each level L0-L4.
 
     The original 100-case plan contains 20 scenarios
-    per level. This function keeps the first 10.
+    per level. This function keeps the first CASES_PER_LEVEL.
     """
 
     selected = []
@@ -139,7 +139,7 @@ def create_public_record(
         "duration_s": round(result["duration_s"], 6),
         "num_samples": num_samples,
         "iq_bytes": num_samples * 8,
-        "snr_tca_db": config["snr_tca_db"],
+        "cn0_dbhz_tca": config["cn0_dbhz_tca"],
     }
 
 def save_manifest(

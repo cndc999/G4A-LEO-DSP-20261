@@ -26,6 +26,24 @@ def clock_frequency(t_s: np.ndarray, fc_hz: float, ppm: float,
     return fc_hz * ppm * 1e-6 + drift_hzps * (t_s - t_mid)
 
 
+def tcxo_clock_noise(t_s: np.ndarray, h0: float, h_m2: float,
+                     rng: np.random.Generator) -> np.ndarray:
+    """Two-state clock [dt, dt_dot] driven by power-law noise (Morales et al. 2019).
+
+    S_dt = h0/2 (white FM), S_dtdot = 2*pi^2*h_m2 (random-walk FM).
+    Returns the clock time error dt(t) in seconds on the uniform grid t_s;
+    the carrier frequency error is fc * d(dt)/dt.
+    """
+    dt = float(t_s[1] - t_s[0])
+    s_t, s_f = h0/2.0, 2.0*np.pi**2*h_m2
+    q = np.array([[s_t*dt + s_f*dt**3/3, s_f*dt**2/2],
+                  [s_f*dt**2/2, s_f*dt]])
+    w = rng.standard_normal((len(t_s), 2)) @ np.linalg.cholesky(q).T
+    rate = np.cumsum(w[:, 1])                       # fractional frequency y(t)
+    bias = np.cumsum(np.concatenate([[0.0], rate[:-1]*dt]) + w[:, 0])
+    return bias - bias[0]
+
+
 def mapping_function(elevation_rad: np.ndarray, shell_height_m: float) -> np.ndarray:
     """Single thin shell: M(el)=[1-(Re cos(el)/(Re+h))^2]^(-1/2)."""
     q = A_WGS84 * np.cos(elevation_rad) / (A_WGS84 + shell_height_m)
@@ -33,13 +51,13 @@ def mapping_function(elevation_rad: np.ndarray, shell_height_m: float) -> np.nda
 
 
 def ionospheric_frequency(t_s: np.ndarray, elevation_deg: np.ndarray,
-                          fc_hz: float, vtec_tecu: float, k_top: float,
+                          fc_hz: float, vtec_tecu, k_top: float,
                           shell_height_m: float) -> tuple[np.ndarray, np.ndarray]:
     """Carrier frequency shift from the time derivative of STEC.
 
-    STEC(t)=k_top*VTEC*1e16*M(el(t)) electrons/m^2.
+    STEC(t)=k_top*VTEC(t)*1e16*M(el(t)) electrons/m^2.
     Delta f_iono=(40.3/(c*fc))*d(STEC)/dt, with the chosen carrier-phase sign.
-    VTEC is constant over this short pass in this simplified test model.
+    vtec_tecu may be a scalar or an array on t_s (slow temporal drift).
     """
     mapping = mapping_function(np.deg2rad(elevation_deg), shell_height_m)
     stec = k_top * vtec_tecu * 1e16 * mapping

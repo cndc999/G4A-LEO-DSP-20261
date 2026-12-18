@@ -39,10 +39,10 @@ x[n] = A[n]*exp(1j*phi[n]) + w[n]
 `max|f_inst| < 0.45*fs = 3600 Hz`. The noise convention is:
 
 ```text
-SNR_TCA = 10^(snr_tca_db/10)
-E|w[n]|^2 = A_TCA^2/SNR_TCA
+N0 = A_TCA^2 / 10^(cn0_dbhz_tca/10)          (agreement section 4)
+E|w[n]|^2 = N0*fs
 w[n] = sqrt(E|w|^2/2)*(N(0,1)+1j*N(0,1))
-C/N0 [dB-Hz] = snr_tca_db + 10*log10(fs)
+SNR_band [dB] = cn0_dbhz_tca - 10*log10(fs)   (49.0309 dB-Hz <-> 10 dB at 8 kHz)
 ```
 
 ## 3. Cumulative challenge levels
@@ -69,10 +69,17 @@ beginning and end of the pass. This is a free-space/isotropic antenna model.
 df_clock(t) = fc*clock_ppm*1e-6 + clock_drift_hzps*(t-t_mid)
 ```
 
+plus TCXO power-law noise: a two-state clock `[dt, dt_dot]` driven by
+white FM (`S = h0/2`) and random-walk FM (`S = 2*pi^2*h_-2`), with
+`h0 = 9.4e-20`, `h_-2 = 3.8e-21` ("typical TCXO", Morales, Khalife & Kassas 2019).
+The added carrier frequency is `fc * d(dt)/dt`.
+
 `clock_ppm=1.2` in the example is **chosen for testing**, not measured.
-At 137.5 MHz, `+2 ppm = +275 Hz`. The generator does not claim to simulate
-a physical TCXO Allan-deviation noise model. There is no stochastic clock
-noise unless a separate measured/stochastic model is added.
+At 137.5 MHz, `+2 ppm = +275 Hz`. Measured on 5 seeds over a 490 s pass, the
+TCXO noise wanders 1.1-1.7 Hz peak-to-peak (0.13-0.23 Hz rms after removing a
+straight line), so it is **not** absorbed by the solver's `b0 + b1*s` model.
+Because white FM makes a point frequency ill-defined, `truth_doppler.csv`
+reports `f_inst_hz` as the mean frequency over each 0.1 s truth interval.
 
 ### L3: inaccurate public ephemeris
 
@@ -99,9 +106,12 @@ STEC(t) = k_top*VTEC*1e16*M(el(t))            [electrons/m^2]
 df_iono(t) = (40.3/(c*fc))*d(STEC)/dt         [Hz]
 ```
 
-Example parameters: `VTEC=30 TECU`, `k_top=0.7`, `h_iono=350 km`.
-They are **simulation assumptions**; 0.7 is not a validated physical
-factor for this satellite. The phase/carrier sign convention is stated in
+with a slow temporal drift `VTEC(t) = vtec_tecu + vtec_rate_tecu_per_s*(t - t_mid)`.
+Example config: `VTEC=30 TECU`, rate `0.002 TECU/s`, `k_top=0.8`, `h_iono=420 km`;
+the challenge plan draws rate in +-0.003 TECU/s, `k_top` in 0.6-0.9 and
+`h_iono` in 300-450 km. A solver that assumes a constant VTEC on a 350 km shell
+is therefore deliberately mismatched (no "inverse crime").
+These are **simulation assumptions**, not a validated physical model. The phase/carrier sign convention is stated in
 `src/data_generator/phase2/errors.py`. Do not present these values as observed ionosphere.
 
 ## 4. Output contract and challenge privacy
