@@ -4,7 +4,7 @@
 Examples:
     python scripts/run_phase2.py --config configs/phase2_L2.json
     python scripts/run_phase2.py --config configs/phase2_L4.json --algorithm phase2
-    python scripts/run_phase2.py --config configs/phase2_L1.json --mode algorithm
+    python scripts/run_phase2.py --mode algorithm --case-dir data/tests/other_team_case
 """
 from __future__ import annotations
 
@@ -30,9 +30,15 @@ def main() -> None:
     parser.add_argument("--mode", choices=("all", "generate", "validate", "algorithm", "evaluate"), default="all")
     args = parser.parse_args()
 
-    config = json.loads(args.config.read_text(encoding="utf-8"))
-    family = "baseline" if config["error_level"] == "L0" else "advanced"
-    case_dir = args.case_dir or ROOT/"data"/family/config["case_id"]
+    config = None
+    if args.mode in ("all", "generate") or args.case_dir is None:
+        config = json.loads(args.config.read_text(encoding="utf-8"))
+
+    if args.case_dir is not None:
+        case_dir = args.case_dir
+    else:
+        family = "baseline" if config["error_level"] == "L0" else "advanced"
+        case_dir = ROOT/"data"/family/config["case_id"]
 
     if args.mode in ("all", "generate"):
         print("GENERATOR", json.dumps(generate_case(config, case_dir), indent=2))

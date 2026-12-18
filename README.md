@@ -83,7 +83,10 @@ python scripts/run_phase2.py --config configs/phase2_L3.json
 python scripts/run_phase2.py --config configs/phase2_L4.json
 
 # Use a different team's *input/* files, already complying with the interface:
-python scripts/run_phase2.py --config configs/phase2_L1.json --mode algorithm --case-dir data/tests/other_team_case
+python scripts/run_phase2.py \
+    --mode algorithm \
+    --algorithm phase2 \
+    --case-dir data/tests/other_team_case
 
 # Multiple seeds (creates full 31 MB input case per seed)
 python scripts/batch_evaluate.py --config configs/phase2_L1.json --seeds 101 102 103
