@@ -1,167 +1,191 @@
 # DSP Topic 4 | LEO Satellite Positioning | Team 4A
 
-A complete, readable **Python** implementation in the **original university repository template**. The default algorithm has an L0 baseline and a Phase-2 research path. Python is permitted by the instructor.
+Locate a static receiver on Earth from the Doppler curve of **one LEO satellite during one pass**, as a
+fallback when GNSS is unavailable. The repository is a readable **Python** implementation (permitted by
+the instructor) kept in the **original university repository template**: a data generator (L0-L4), a
+baseline algorithm, an advanced Phase-2 algorithm, and an independent evaluator.
 
-**Website:** open `index.html` directly or publish this repository on any static web server. The website teaches the models and contains browser-side interactive experiments. It is NOT a Python execution environment, and Phase-2 browser experiments must not be confused with full Python benchmark results.
-
-## Folder convention (same as instructor template)
-
-The repository keeps the original root-level directories: `configs/`, `docs/`, `src/`, `data/`, `reports/`, `slides/`, `logs/`, `artifacts/` plus mandatory `GROUP_INFO.md`, `AI_USAGE.md` and `README.md`. The static `index.html`, test suite, and run scripts are supplementary and do not replace the template.
-
-**`data/baseline/` = L0 reference cases; `data/advanced/` = Phase 2 challenge cases (L1–L4).**
-The Phase 1 course deliverable is the *agreement*, not all baseline code. Both the original estimator and upgraded estimator can process the L0 case. The new modules are nested in `src/*/phase2/`. See [`docs/PHASES_AND_TEMPLATE.md`](docs/PHASES_AND_TEMPLATE.md).
+**Website:** open `index.html` directly in a browser (works offline, no server needed). It explains the
+models step by step with interactive plots built from real runs of this code. It is not a Python
+execution environment; the authoritative numbers are the Python benchmark results in `reports/`.
+How the page is rebuilt: [`WEB_README.md`](WEB_README.md).
 
 ## One-minute overview
 
 ```text
-SATELLITE MODEL -> GENERATOR L0/L1/L2/L3/L4
-                        |
-          input/iq.bin + ephemeris.csv + meta.json
-                        |
-              STFT spectrogram (FFT per window)
-                        |
-           Viterbi-like Doppler ridge tracking
-                        |
-               Doppler-rate smoothing
-                        |
-               de-chirp + long FFT
-                        |
-        position solver (LS, or MAP/GLS + BIC model selection)
-                        |
-        output/result.json + doppler_estimates.csv
-                        |
-           evaluator reads protected truth/
+GENERATOR (L0 baseline + L1..L4 error models)
+        |
+  input/iq.bin + ephemeris.csv + meta.json          truth/ (evaluator only)
+        |                                                 |
+  Doppler estimation                                      |
+    baseline: coarse FFT + de-chirp fine FFT              |
+    phase2  : STFT + DP ridge tracking + de-chirp FFT     |
+        |                                                 |
+  position solver                                         |
+    baseline: nonlinear least squares                     |
+    phase2  : MAP/GLS + BIC model selection               |
+        |                                                 |
+  output/result.json + doppler_estimates.csv  ---->  EVALUATOR -> metrics.json
 ```
 
-### What is already implemented?
+## What is implemented
 
 | Feature | File | Status |
 | --- | --- | --- |
-| L0: Kepler orbit, Doppler, complex AWGN IQ | `src/data_generator/generate.py` | Implemented, regression-tested |
-| L1: SNR variation from slant range | `src/data_generator/phase2/errors.py` | Implemented |
-| L2: clock ppm offset + linear drift | `src/data_generator/phase2/errors.py` | Implemented (no stochastic TCXO model) |
-| L3: RIC-biased publicly supplied ephemeris | `src/data_generator/phase2/errors.py` | Implemented (simplified model) |
-| L4: thin-shell ionospheric Doppler | `src/data_generator/phase2/errors.py` | Implemented (illustrative, not IRI data) |
-| Baseline FFT + de-chirp | `src/algorithm/estimate.py` | Implemented |
-| Phase-2 STFT + DP ridge + de-chirp | `src/algorithm/phase2/estimate.py` | Implemented |
-| Ordinary LS solver (baseline) | `src/algorithm/position.py` | Implemented |
-| MAP/GLS solver: TCXO clock covariance, VTEC term, BIC, consider covariance | `src/algorithm/phase2/position_map.py` | Implemented |
-| Contract validation / independent evaluator | `src/evaluator/` | Implemented |
-| Multi-seed experiment runner | `scripts/batch_evaluate.py` | Implemented |
-| Public 13-tab teaching website | `index.html` | Included, static |
+| L0: circular Kepler orbit, light-time Doppler, complex AWGN IQ from C/N0 | `src/data_generator/generate.py` | Implemented, tested |
+| L1: free-space amplitude `A ~ 1/rho`, C/N0 swept per case | `src/data_generator/phase2/errors.py` | Implemented |
+| L2: clock ppm offset + linear drift + TCXO noise (`h0`, `h_-2` two-state model) | `src/data_generator/phase2/errors.py` | Implemented |
+| L3: constant RIC offset on the public ephemeris | `src/data_generator/phase2/errors.py` | Implemented (simplified, not SGP4/TLE) |
+| L4: thin-shell ionosphere, drifting VTEC, shell height and `k_top` from config | `src/data_generator/phase2/errors.py` | Implemented (illustrative, not IRI data) |
+| Baseline Doppler: coarse FFT + de-chirp fine FFT | `src/algorithm/estimate.py` | Implemented |
+| Phase-2 Doppler: STFT + DP ridge + de-chirp fine FFT | `src/algorithm/phase2/estimate.py` | Implemented |
+| Baseline solver: nonlinear LS on (E, N, clock offset, drift), mirror check | `src/algorithm/position.py` | Implemented |
+| Phase-2 solver: MAP/GLS with TCXO random-walk covariance, VTEC >= 0 term, BIC over 4 nested models, Schmidt consider covariance | `src/algorithm/phase2/position_map.py` | Implemented |
+| Contract validation + independent evaluator (Agreement §6 metrics) | `src/evaluator/` | Implemented |
+| Challenge data generator (3 cases per level, `input/` + private truth) | `scripts/generate_challenge.py` | Implemented |
+| Paired benchmark baseline vs MAP + statistics | `scripts/run_map_benchmark.py`, `scripts/analyze_map_benchmark.py` | Implemented |
+| Teaching website (10 sections, offline) | `index.html` from `assets/web_template.html` | Implemented |
 
 ## Setup
 
-Requires Python 3.11+ (NumPy, SciPy, Matplotlib for optional plots, pytest).
+Requires Python 3.11+ (NumPy, SciPy, Matplotlib, pytest).
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate
+# Windows: .venv\Scripts\activate      Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest -q
+python -m pytest -q          # 19 tests
 ```
 
-From the **repository root**, run:
+## Run (from the repository root)
 
 ```bash
-# L0 end-to-end: original DSP / ordinary least squares
+# One end-to-end case: generate -> validate -> algorithm -> evaluate
 python scripts/run_phase2.py --config configs/baseline_L0.json --algorithm baseline
+python scripts/run_phase2.py --config configs/baseline_L0.json      # --algorithm phase2 is the default
+python scripts/run_phase2.py --config configs/phase2_L1.json        # amplitude follows slant range
+python scripts/run_phase2.py --config configs/phase2_L2.json        # + clock offset, drift, TCXO noise
+python scripts/run_phase2.py --config configs/phase2_L3.json        # + biased public ephemeris
+python scripts/run_phase2.py --config configs/phase2_L4.json        # + thin-shell ionosphere
 
-# L0 end-to-end: STFT ridge + MAP/GLS solver
-python scripts/run_phase2.py --config configs/baseline_L0.json --algorithm phase2
+# Another team's case: reads only input/, writes output/ (no config needed)
+python scripts/run_phase2.py --mode algorithm --algorithm phase2 --case-dir data/tests/other_team_case
 
-# Phase-2 data: amplitude varies with satellite range
-python scripts/run_phase2.py --config configs/phase2_L1.json
+# Generate only (optionally validate)
+python scripts/generate_data.py --config configs/phase2_L2.json --validate
 
-# Phase-2 data: additionally clock frequency offset and drift
-python scripts/run_phase2.py --config configs/phase2_L2.json
-
-# Phase-2 data: additionally biased public ephemeris
-python scripts/run_phase2.py --config configs/phase2_L3.json
-
-# Phase-2 data: additionally thin-shell ionosphere
-python scripts/run_phase2.py --config configs/phase2_L4.json
-
-# Use a different team's *input/* files, already complying with the interface:
-python scripts/run_phase2.py \
-    --mode algorithm \
-    --algorithm phase2 \
-    --case-dir data/tests/other_team_case
-
-# Multiple seeds (creates full 31 MB input case per seed)
+# Multi-seed run of one config (each case is ~31 MB of IQ)
 python scripts/batch_evaluate.py --config configs/phase2_L1.json --seeds 101 102 103
+
+# Challenge set for the other team (L0 -> data/baseline/, L1-L4 -> data/advanced/)
+python scripts/generate_challenge.py
+
+# Paired benchmark baseline vs MAP, then statistics
+python scripts/run_map_benchmark.py --work-dir <scratch dir> --per-level 20 --out artifacts/phase2_map_mc6_2026-12-18.csv
+python scripts/analyze_map_benchmark.py artifacts/phase2_map_mc6_2026-12-18.csv
+
+# Rebuild index.html from the template and fresh demo runs
+python scripts/export_web_data.py
 ```
 
-`--mode algorithm` reads only `input/` and creates `output/`. It does not use `truth/`. `--mode evaluate` is for locally owned cases with protected truth available.
+`--mode` is one of `all` (default), `generate`, `validate`, `algorithm`, `evaluate`.
+`--mode algorithm` reads only `input/` and writes `output/`; it never opens `truth/`.
+`--mode evaluate` needs `truth/`, so it only works on cases we generated ourselves.
 
-## Repo structure (original template preserved)
+## Results (synthetic data, 100 paired cases, 2026-12-18)
+
+20 cases per level, the same IQ file for both algorithms. Horizontal error in metres, median / P95.
+Full analysis with all Agreement §6 metrics, Wilcoxon tests and bootstrap CIs:
+[`reports/PHASE2_METRICS_ANALYSIS.md`](reports/PHASE2_METRICS_ANALYSIS.md). Raw rows:
+`artifacts/phase2_map_mc6_2026-12-18.csv`.
+
+| Level | Baseline | MAP/GLS | Paired test |
+| --- | ---: | ---: | --- |
+| L0 | 1.29 / 2.14 | 1.29 / 2.00 | no significant difference (p = 0.39) |
+| L1 | 2.92 / 12.7 | 2.73 / 8.80 | no significant difference (p = 0.70) |
+| L2 | 177 / 510 | 133 / 444 | MAP better in 15/20 cases (p = 0.015) |
+| L3 | 633 / 1239 | 690 / 1249 | no significant difference (p = 0.96) |
+| L4 | 1936 / 3274 | 867 / 1433 | MAP better in 19/20 cases (p = 3.8e-6) |
+
+Both algorithms converged on 100/100 cases. MAP takes about 5 s per case, the baseline about 2 s.
+
+## Repository structure (instructor template preserved)
 
 ```text
-index.html                   # Static educational Phase-2 website, root requirement
+README.md  GROUP_INFO.md  AI_USAGE.md  WEB_README.md  requirements.txt
+index.html                    # Teaching website (generated, offline)
+assets/web_template.html      # Website source; scripts/export_web_data.py fills in the data
+agreement/                    # L0 baseline model agreed in Phase 1
 configs/
-  baseline_L0.json           # Original regression case
-  phase2_L1.json           # Slant-range SNR
-  phase2_L2.json           # Clock ppm + drift
-  phase2_L3.json           # Biased ephemeris in RIC
-  phase2_L4.json           # Thin-shell ionosphere
+  baseline_L0.json            # L0 reference case
+  phase2_L1..L4.json          # One reference case per error level
+  project.yaml                # Template project metadata
 src/
-  common/geometry.py         # ECI/ECEF, WGS-84, orbital pass, Doppler/light-time
-  data_generator/
-    phase2/errors.py          # Pure, readable L1-L4 physical models
-    generate.py               # Time grid, IQ synthesis, output package
-  algorithm/
-    input.py                  # Reads public data contract only
-    estimate.py               # Original FFT baseline
-    phase2/estimate.py        # STFT, DP ridge, de-chirp/fine FFT
-    position.py               # baseline LS, mirror case, dispatch to MAP
-    phase2/position_map.py    # MAP/GLS + BIC model selection + consider covariance
-  evaluator/
-    validate.py               # Truth-isolated contract and physical checks
-    evaluate.py               # ENU and Doppler metrics
+  common/geometry.py          # ECI/ECEF, WGS-84, orbital pass, Doppler/light-time
+  data_generator/             # generate.py (L0 + packaging), phase2/errors.py (L1-L4)
+  algorithm/                  # input.py, estimate.py, position.py, phase2/estimate.py, phase2/position_map.py
+  evaluator/                  # validate.py, evaluate.py (only code allowed to read truth/)
+  visualization/html_demo.py  # Offline L0 animation used by scripts/run_baseline.py
 scripts/
-  generate_data.py           # Generator CLI
-  run_baseline.py            # Legacy compatible L0 command
-  run_phase2.py              # Main L0-L4 pipeline
-  batch_evaluate.py          # Multi-seed experiments
-  inspect_case.py            # Original inspection utility
-  make_plots.py              # Original plotting utility
+  run_phase2.py               # Main L0-L4 pipeline
+  run_baseline.py             # Legacy one-command L0 run + HTML animation
+  generate_data.py            # Generator CLI
+  generate_challenge.py       # Challenge set (CASES_PER_LEVEL = 3)
+  batch_evaluate.py           # Multi-seed run of one config
+  run_map_benchmark.py        # Paired baseline vs MAP benchmark
+  analyze_map_benchmark.py    # Paired statistics on the benchmark CSV
+  export_web_data.py          # Rebuild index.html
+  inspect_case.py, make_plots.py
+tests/                        # pytest: generator contract, baseline, phase2, MAP solver
 data/
-  baseline/ advanced/ tests/ # Case directories generated on demand
-reports/PHASE2_SMOKE_RUNS.md # Real single-seed smoke-test results
-logs/ reports/ slides/ artifacts/ docs/ tests/  # Original template structure
+  baseline/                   # L0 cases
+  advanced/                   # L1-L4 cases
+  tests/challenge_15/         # Public manifest of the current challenge set
+docs/                         # Interface, usage, agreement draft, inter-team data guide
+reports/                      # ALGORITHM.md, DATA_GENERATOR.md, benchmark results and analysis
+artifacts/                    # Benchmark CSVs and demo outputs
+logs/meetings/ logs/work/     # Meeting minutes and work logs
+slides/                       # A3 poster (instructor asked for a poster instead of slides)
+organizer_private/            # Private challenge plan with true positions; must not be shared
 ```
 
 ## Data and sharing contract
-
-Each generated case has:
 
 ```text
 case_id/
   input/
     iq.bin                # interleaved little-endian complex float32, 8 bytes/sample
     ephemeris.csv         # t_s, ECEF position [m], ECEF velocity [m/s]
-    meta.json             # sampling, frequency, prior, declared difficulty level
+    meta.json             # sampling, carrier, C/N0, prior, known height, declared level
   truth/
     ground_truth.json     # receiver position and true simulation parameters
-    truth_doppler.csv     # ideal Doppler and instantaneous baseband frequency
+    truth_doppler.csv     # ideal Doppler and mean instantaneous frequency per 0.1 s
   output/
     doppler_estimates.csv # t_s, f_hat_hz, fdot_hzps, snr_db, used
     result.json           # estimated receiver and solver diagnostics
-    metrics.json          # evaluator-only scores
-    validation.json       # contract and physics check
+    metrics.json          # evaluator scores
+    validation.json       # contract and physics checks
 ```
 
-Only `input/` is released as the blind **challenge** to other teams. Keep `truth/` private until authorized evaluation. Never put secrets or private datasets in the public `index.html`.
+Only `input/` is released to the other team. `iq.bin` is ignored by Git (too large); keep `truth/` and
+`organizer_private/` private until the authorized evaluation.
 
-## Scientific limits (important)
+## Scientific limits
 
-- Benchmark (10 cases/level): `reports/PHASE2_MAP_RESULTS.md`. MAP/GLS removes most of the L4 ionospheric bias (median 2884 -> 819 m). The L3 ephemeris offset is unobservable from one pass (CRB correlation 1.00 with position); MAP only reports an honest consider covariance there. TCXO noise at L2 leaves a ~150 m CRB floor.
-- The ~1.3 m L0 median is **synthetic data**, not a real-world guarantee. Use multi-seed benchmarks and cross-team data.
-- The simulated L3 orbit displacement is **not** a full SGP4/TLE covariance model. L4 thin-shell TEC is not measured TEC.
-- `success=true` reports numerical solver convergence, not a certification that the estimated position is accurate.
-- `snr_db` output is FFT **peak-to-median contrast**; it is not calibrated radio receiver SNR. It is not used as a measurement weight.
-- A known height and a receiver prior are currently assumed; a one-pass, one-satellite solution can have mirrored ambiguities.
+- All numbers come from **synthetic data**, not from a real receiver.
+- L3: a constant ephemeris offset is not observable from one pass. MAP cannot remove it; it only reports
+  an honest consider covariance for it.
+- L2: TCXO random-walk FM is not absorbed by offset + drift; the CRB with optimal GLS is about 150 m
+  (1-sigma, Hanoi 60° pass, `reports/PHASE2_MAP_RESULTS.md`).
+- L3 is not a full SGP4/TLE error model, and L4 thin-shell TEC is not measured TEC.
+- `success=true` means the solver converged numerically, not that the position is accurate.
+- `snr_db` in the output is an FFT peak-to-median contrast, not a calibrated receiver SNR, and is not used as a weight.
+- Height is assumed known and a 50 km prior is used to choose between the true solution and its mirror.
 
-Read [`docs/data-model.md`](docs/data-model.md), [`docs/algorithm.md`](docs/algorithm.md) and [`docs/interface.md`](docs/interface.md) for equations and contracts.
+## Further reading
 
-The originally supplied course template, `GROUP_INFO.md`, `AI_USAGE.md`, `configs/project.yaml`, work log and folder layout are preserved. Review and complete those administrative documents before public release.
+- Method and equations: [`reports/ALGORITHM.md`](reports/ALGORITHM.md), [`reports/DATA_GENERATOR.md`](reports/DATA_GENERATOR.md)
+- Interface and usage: [`docs/interface.md`](docs/interface.md), [`docs/usage.md`](docs/usage.md),
+  [`docs/INTERTEAM_DATA_GUIDE_VI.md`](docs/INTERTEAM_DATA_GUIDE_VI.md)
+- Phase 1 / Phase 2 and the template: [`docs/PHASES_AND_TEMPLATE.md`](docs/PHASES_AND_TEMPLATE.md),
+  [`docs/PHASE1_AGREEMENT_DRAFT.md`](docs/PHASE1_AGREEMENT_DRAFT.md)

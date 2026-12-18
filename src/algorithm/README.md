@@ -1,9 +1,19 @@
 # Algorithm
 
-- `input.py`: Read public contract `input/` (no truth access).
-- `estimate.py`: L0 reference two-stage FFT + de-chirp estimator.
-- `phase2/estimate.py`: Phase 2 STFT + dynamic-programming ridge tracking + de-chirp/fine FFT.
-- `position.py`: Shared Doppler position model and mirror-candidate check; ordinary nonlinear LS (`baseline`), or dispatch to `phase2/position_map.py` (`phase2`).
-- `phase2/position_map.py`: MAP/GLS with TCXO random-walk covariance, VTEC >= 0 term, BIC model selection, Schmidt consider covariance for ephemeris.
+Reads only the public `input/` of a case and writes `output/doppler_estimates.csv` and
+`output/result.json`. It never opens `truth/`; do not import the evaluator here.
 
-Compare algorithm variants on the *same* data package with `--algorithm baseline` or `--algorithm phase2`. The MAP solver removes most ionosphere bias but cannot remove a single-pass ephemeris bias (see `reports/PHASE2_MAP_RESULTS.md`).
+| File | Role |
+| --- | --- |
+| `input.py` | Reads the public contract: `iq.bin`, `ephemeris.csv`, `meta.json` |
+| `estimate.py` | Baseline Doppler: coarse FFT (0.1 s Hann window) + de-chirp fine FFT |
+| `phase2/estimate.py` | Phase-2 Doppler: STFT + dynamic-programming ridge tracking + de-chirp fine FFT |
+| `position.py` | Doppler position model, mirror-candidate check with the prior, nonlinear LS (`baseline`), dispatch to MAP (`phase2`) |
+| `phase2/position_map.py` | MAP/GLS: TCXO random-walk clock covariance, effective-VTEC term (VTEC >= 0), BIC choice among 4 nested models, Schmidt consider covariance for the ephemeris offset |
+
+Compare the two variants on the *same* data with `--algorithm baseline` or `--algorithm phase2`
+(`scripts/run_phase2.py`, default `phase2`).
+
+- Method and equations: `reports/ALGORITHM.md`.
+- Results: `reports/PHASE2_METRICS_ANALYSIS.md` (100 paired cases). MAP clearly reduces the L4
+  ionosphere error and gives a smaller L2 error; it cannot remove a single-pass ephemeris offset (L3).

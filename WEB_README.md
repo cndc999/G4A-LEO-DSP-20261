@@ -3,13 +3,11 @@
 ## View
 Open `index.html` directly in a browser. It contains the styles, JavaScript, Plotly library and public demo/benchmark data; no backend or CDN is required.
 
-## Integrate into the final Team 4A repository
-Copy the three paths below into the corresponding locations at the repository root:
-- `index.html`
-- `assets/web_template.html`
-- `scripts/export_web_data.py`
+## Files
+- `index.html`: generated page, committed so it opens without running Python.
+- `assets/web_template.html`: page source (styles, scripts, Plotly); edit this, not `index.html`.
+- `scripts/export_web_data.py`: runs the demos and writes the data into the template.
 
-Do not replace existing source, configurations, agreement or evaluator files.
 For GitHub Pages, serve the repository root.
 
 ## Rebuild
