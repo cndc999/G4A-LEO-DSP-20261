@@ -1,5 +1,8 @@
 # Phase-2 end-to-end smoke tests (actual Python runs)
 
+> Superseded on 2026-12-18 by `PHASE2_MAP_RESULTS.md`: the generator (TCXO clock
+> noise at L2, mismatched ionosphere at L4) and the Phase-2 solver changed.
+
 Measured on 2026-12-16 in the exercise container with `seed=101` and the
 included configuration files. All rows use **STFT ridge + de-chirp FFT +
 weighted Huber nonlinear least squares**. These are single synthetic cases,

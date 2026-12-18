@@ -9,13 +9,13 @@ from src.common.geometry import (geodetic_to_ecef, ecef_to_geodetic, curvature_r
 from src.algorithm.estimate import estimate_doppler
 from src.algorithm.input import read_case_input
 from src.algorithm.phase2.estimate import estimate_doppler_phase2
+from src.algorithm.phase2.position_map import solve_map
 from src.data_generator.generate import save_json
 
 
 
 def _candidate(t: np.ndarray, fhat: np.ndarray, eph: np.ndarray, fc: float,
-               h: float, lat_start: float, lon_start: float,
-               quality: np.ndarray | None = None, robust: bool = False) -> dict:
+               h: float, lat_start: float, lon_start: float) -> dict:
     """Optimize EN displacements in meters and clock (offset + drift) in Hz."""
     Nlat, Nlon = curvature_radii(lat_start, h)
     s = (t - 0.5*(t[0] + t[-1])) / (0.5*(t[-1] - t[0]))
@@ -33,11 +33,7 @@ def _candidate(t: np.ndarray, fhat: np.ndarray, eph: np.ndarray, fc: float,
     initial_geo = model(theta0)
     ck = np.polynomial.polynomial.polyfit(s, fhat - initial_geo, 1)
     theta0[2], theta0[3] = ck[0], ck[1]
-    # Quality only reflects spectral contrast, not a calibrated measurement sigma.
-    # Robust loss protects the solver against isolated frequency outliers.
-    scale = np.sqrt(np.ones_like(fhat) if quality is None else quality)
-    fit = least_squares(lambda z: scale*(model(z)-fhat), theta0,
-                        loss='huber' if robust else 'linear', f_scale=0.05,
+    fit = least_squares(lambda z: model(z)-fhat, theta0,
                         method='trf', jac='3-point',
                         x_scale=np.array([20000.0, 20000.0, 20.0, 5.0]),
                         ftol=1e-11, xtol=1e-11, gtol=1e-11, max_nfev=120)
@@ -86,14 +82,19 @@ def run_algorithm(case_dir: Path, *, method: str = 'baseline') -> dict:
     rp = geodetic_to_ecef(lat_p, lon_p, h)
     mirror_ecef = rp - 2*np.dot(rp, normvec)*normvec
     lat_m, lon_m, _ = ecef_to_geodetic(mirror_ecef)
-    robust = method == 'phase2'
-    weights = D['quality'][use] if robust else None
-    prior_solution = _candidate(t, fhat, eph, fc, h, lat_p, lon_p, weights, robust)
-    mirror_solution = _candidate(t, fhat, eph, fc, h, lat_m, lon_m, weights, robust)
+    advanced = method == 'phase2'
+    if advanced:
+        prior_solution = solve_map(t, fhat, eph, fc, h, lat_p, lon_p, prior)
+        mirror_solution = solve_map(t, fhat, eph, fc, h, lat_m, lon_m, prior)
+        score = 'bic'
+    else:
+        prior_solution = _candidate(t, fhat, eph, fc, h, lat_p, lon_p)
+        mirror_solution = _candidate(t, fhat, eph, fc, h, lat_m, lon_m)
+        score = 'residual_rms_hz'
     dist1 = _distance_to_prior_m(prior_solution, lat_p, lon_p)
     dist2 = _distance_to_prior_m(mirror_solution, lat_p, lon_p)
     in1, in2 = dist1 <= prior['radius_m'], dist2 <= prior['radius_m']
-    if (in1 and not in2) or (in1 == in2 and prior_solution['residual_rms_hz'] <= mirror_solution['residual_rms_hz']):
+    if (in1 and not in2) or (in1 == in2 and prior_solution[score] <= mirror_solution[score]):
         result, rejected, start, prior_dist = prior_solution, mirror_solution, 'prior', dist1
     else:
         result, rejected, start, prior_dist = mirror_solution, prior_solution, 'mirror', dist2
@@ -101,8 +102,8 @@ def run_algorithm(case_dir: Path, *, method: str = 'baseline') -> dict:
                    'prior_dist_m': prior_dist, 'interface_version': meta['interface_version'],
                    'n_used': int(np.sum(use)), 'n_total': int(len(use)),
                    'runtime_s': float(time.perf_counter()-started),
-                   'method': ('STFT ridge+dechirp, weighted Huber least-squares'
-                              if robust else 'two-stage FFT+dechirp, nonlinear least-squares'),
+                   'method': ('STFT ridge+dechirp, MAP/GLS with BIC model selection (clock RW, ionosphere)'
+                              if advanced else 'two-stage FFT+dechirp, nonlinear least-squares'),
                    'mirror': {'lat_deg': rejected['lat_deg'], 'lon_deg': rejected['lon_deg'],
                               'residual_rms_hz': rejected['residual_rms_hz']}})
     out = case_dir / 'output'

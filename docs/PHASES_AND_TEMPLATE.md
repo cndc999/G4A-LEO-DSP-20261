@@ -9,7 +9,7 @@ The top-level repository layout is **unchanged** from the provided university te
 | `src/data_generator/phase2/errors.py` | Phase 2 added physical error models |
 | `src/algorithm/estimate.py` | L0 reference FFT + de-chirp |
 | `src/algorithm/phase2/estimate.py` | Phase 2 STFT + Doppler ridge + fine de-chirp |
-| `src/algorithm/position.py` | Shared location solver (baseline LS or Phase 2 robust Huber LS) |
+| `src/algorithm/position.py` | Shared location solver (baseline LS; Phase 2 MAP/GLS in `phase2/position_map.py`) |
 | `src/evaluator/` | Common metrics/validation for L0-L4, not duplicated by phase |
 | `data/baseline/` | L0 datasets (reference cases for both algorithms) |
 | `data/advanced/` | Phase 2 challenge datasets L1-L4 |

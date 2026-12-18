@@ -69,27 +69,43 @@ Ordinary baseline least squares:
 min_theta sum_k [f_model(tk;theta)-f_hat(tk)]^2
 ```
 
-Advanced weighted Huber least squares:
+Advanced: MAP / generalized least squares with model selection
+(`src/algorithm/phase2/position_map.py`):
 
 ```text
-min_theta sum_k rho_Huber( sqrt(q_k)*(f_model(tk;theta)-f_hat(tk)) )
-q_k = clip(peak_contrast_db/30, 0.5, 1.5)
-Huber threshold = 0.05 Hz on the weighted residual
+f_model(tk) = f_geo(tk;E,N) + b0 + b1*s_k + v*g(tk;E,N)
+g(t) = 40.3e16/(c*fc) * dM(el(t))/dt             thin shell, 350 km (assumed)
+C    = sigma_w^2*I + a*fc^2*2*pi^2*h_-2*min(t_i,t_j)   TCXO random-walk FM
+J(theta) = r^T C^-1 r + sum_j ((theta_j-mu_j)/sd_j)^2,   r = f_model - f_hat
 ```
 
-`q_k` is a **relative heuristic** from signal contrast, not a calibrated
-frequency-error variance. SciPy `least_squares(loss='huber')` implements the
-robust objective. There are two initial locations (prior and approximate mirror).
-The prior-radius rule and residual decide the chosen solution.
+- Four nested models, `a in {0,1}` x {with/without `v`}, are fitted from each
+  start (prior, mirror); BIC = `r^T C^-1 r + log det C + p*ln(n)` selects one.
+  The solver never reads `error_level`: the data decide which terms exist.
+- Priors: position N(prior centre, radius), effective VTEC N(20, 40) TECU,
+  with the physical bound VTEC >= 0 (otherwise a small negative VTEC, which is
+  ~0.94 correlated with position, absorbs residual model error).
+- `sigma_w` is local: running median (41 epochs) of |2nd difference| of the pilot
+  residual, because slant-range loss makes the pass ends noisier.
+- `C^-1` is applied by whitening with the Cholesky factor (`solve_triangular`).
+- Ephemeris RIC offsets are **not estimated** (with one pass their effect is
+  ~100% correlated with receiver position, measured by CRB). Their effect is
+  reported as a Schmidt consider covariance with assumed sigma 200/1000/300 m:
+  `P_c = P + K S K^T`, `K = P J_m^T H_c`, where `H_c = d f/d RIC` (whitened).
+- `result.json` gains diagnostic fields: `vtec_hat_tecu`, `model_*`, `bic`,
+  `cov_en_formal_m2`, `cov_en_consider_m2` (allowed by agreement 5.6).
 
 ## D. Limits and scientific honesty
 
 - **L1:** weak signal at pass ends; ridge continuity and robust LS can help.
-- **L2:** offset/drift clock can be absorbed by `b0,b1` in the model.
-- **L3:** systematic ephemeris bias cannot be removed by robust LS alone.
-  Requires an external orbit uncertainty model or another independent observable.
-- **L4:** ionospheric phase-rate can create a coherent bias. Without TEC
-  side information, it is not automatically separable from geometry/clock.
+- **L2:** offset/drift is absorbed by `b0,b1`; the TCXO random walk is not.
+  Linearized CRB (Hanoi, 60 deg pass): even optimal GLS keeps ~150 m (1-sigma).
+- **L3:** constant along-track ephemeris offset has correlation 1.00 with the
+  receiver position (CRB), so no single-pass estimator removes it; the goal is
+  an honest (consider) covariance.
+- **L4:** one effective VTEC is observable from a single pass (CRB sd of
+  position rises from ~0.8 m to ~2.3 m without clock noise), while ignoring
+  30 TECU biases the position by ~1.8 km.
 - One satellite + one pass can contain geometry ambiguities; known prior and
   known height remain constraints of this implementation.
 

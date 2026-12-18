@@ -26,7 +26,7 @@ SATELLITE MODEL -> GENERATOR L0/L1/L2/L3/L4
                         |
                de-chirp + long FFT
                         |
-        nonlinear position solver (Huber or L2)
+        position solver (LS, or MAP/GLS + BIC model selection)
                         |
         output/result.json + doppler_estimates.csv
                         |
@@ -44,7 +44,8 @@ SATELLITE MODEL -> GENERATOR L0/L1/L2/L3/L4
 | L4: thin-shell ionospheric Doppler | `src/data_generator/phase2/errors.py` | Implemented (illustrative, not IRI data) |
 | Baseline FFT + de-chirp | `src/algorithm/estimate.py` | Implemented |
 | Phase-2 STFT + DP ridge + de-chirp | `src/algorithm/phase2/estimate.py` | Implemented |
-| Ordinary LS / weighted Huber solver | `src/algorithm/position.py` | Implemented |
+| Ordinary LS solver (baseline) | `src/algorithm/position.py` | Implemented |
+| MAP/GLS solver: TCXO clock covariance, VTEC term, BIC, consider covariance | `src/algorithm/phase2/position_map.py` | Implemented |
 | Contract validation / independent evaluator | `src/evaluator/` | Implemented |
 | Multi-seed experiment runner | `scripts/batch_evaluate.py` | Implemented |
 | Public 13-tab teaching website | `index.html` | Included, static |
@@ -66,7 +67,7 @@ From the **repository root**, run:
 # L0 end-to-end: original DSP / ordinary least squares
 python scripts/run_phase2.py --config configs/baseline_L0.json --algorithm baseline
 
-# L0 end-to-end: new STFT ridge / weighted Huber algorithm
+# L0 end-to-end: STFT ridge + MAP/GLS solver
 python scripts/run_phase2.py --config configs/baseline_L0.json --algorithm phase2
 
 # Phase-2 data: amplitude varies with satellite range
@@ -109,7 +110,8 @@ src/
     input.py                  # Reads public data contract only
     estimate.py               # Original FFT baseline
     phase2/estimate.py        # STFT, DP ridge, de-chirp/fine FFT
-    position.py               # L2/Huber nonlinear least squares + mirror case
+    position.py               # baseline LS, mirror case, dispatch to MAP
+    phase2/position_map.py    # MAP/GLS + BIC model selection + consider covariance
   evaluator/
     validate.py               # Truth-isolated contract and physical checks
     evaluate.py               # ENU and Doppler metrics
@@ -150,11 +152,11 @@ Only `input/` is released as the blind **challenge** to other teams. Keep `truth
 
 ## Scientific limits (important)
 
-- L0 and L1/L2 examples work well, but L3-L4 introduce **systematic model errors**. STFT and Huber **cannot correct an unknown biased orbit or unknown ionospheric delay by themselves**. The Phase-2 smoke-test errors are disclosed in `reports/PHASE2_SMOKE_RUNS.md`.
-- The 1.97 m L0 accuracy is **one synthetic seed**, not a real-world guarantee. Use multi-seed benchmarks and cross-team data.
+- Benchmark (10 cases/level): `reports/PHASE2_MAP_RESULTS.md`. MAP/GLS removes most of the L4 ionospheric bias (median 2884 -> 819 m). The L3 ephemeris offset is unobservable from one pass (CRB correlation 1.00 with position); MAP only reports an honest consider covariance there. TCXO noise at L2 leaves a ~150 m CRB floor.
+- The ~1.3 m L0 median is **synthetic data**, not a real-world guarantee. Use multi-seed benchmarks and cross-team data.
 - The simulated L3 orbit displacement is **not** a full SGP4/TLE covariance model. L4 thin-shell TEC is not measured TEC.
 - `success=true` reports numerical solver convergence, not a certification that the estimated position is accurate.
-- `snr_db` output is FFT **peak-to-median contrast**; it is not calibrated radio receiver SNR. Weighted Huber uses it only as a bounded **relative quality weight**.
+- `snr_db` output is FFT **peak-to-median contrast**; it is not calibrated radio receiver SNR. It is not used as a measurement weight.
 - A known height and a receiver prior are currently assumed; a one-pass, one-satellite solution can have mirrored ambiguities.
 
 Read [`docs/data-model.md`](docs/data-model.md), [`docs/algorithm.md`](docs/algorithm.md) and [`docs/interface.md`](docs/interface.md) for equations and contracts.
