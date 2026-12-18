@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "position_error_horizontal_m": 860.4476582051253,
+  "position_error_3d_m": 860.4476601855482,
+  "east_error_m": -120.04452475438396,
+  "north_error_m": 852.0325607552674,
+  "up_error_m": -0.058378936421149774,
+  "doppler_rmse_hz": 0.021004070318911817,
+  "doppler_bias_hz": 0.000553101962089232,
+  "residual_rms_hz": 0.21111942275195467,
+  "n_used": 475,
+  "n_total": 475,
+  "runtime_s": 4.634243699998478
+}

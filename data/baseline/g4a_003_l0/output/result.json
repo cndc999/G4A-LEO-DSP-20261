@@ -1,0 +1,52 @@
+{
+  "success": true,
+  "lat_deg": 16.054392627586232,
+  "lon_deg": 108.20220527195582,
+  "h_m": 0.0,
+  "ecef_m": [
+    -1915136.04078266,
+    5824163.837683229,
+    1752513.0805238697
+  ],
+  "clock_offset_hz": 0.0012607246844947007,
+  "clock_rate_coef_hz": 0.0029783682473958064,
+  "vtec_hat_tecu": null,
+  "model_clock_random_walk": false,
+  "model_ionosphere": false,
+  "bic": -4421.52626068216,
+  "sigma_white_hz_median": 0.006058791952075659,
+  "cov_en_formal_m2": [
+    [
+      0.2384327581250493,
+      -0.12518562204011496
+    ],
+    [
+      -0.125185622040115,
+      0.09735045887774024
+    ]
+  ],
+  "cov_en_consider_m2": [
+    [
+      398508.85686119046,
+      315407.16954468016
+    ],
+    [
+      315407.16954468016,
+      627441.209873994
+    ]
+  ],
+  "residual_rms_hz": 0.0064131849759683866,
+  "nfev": 9,
+  "start": "prior",
+  "prior_dist_m": 31516.26530304129,
+  "interface_version": "1.0",
+  "n_used": 489,
+  "n_total": 489,
+  "runtime_s": 5.027905399998417,
+  "method": "STFT ridge+dechirp, MAP/GLS with BIC model selection (clock RW, ionosphere)",
+  "mirror": {
+    "lat_deg": 13.043843287673738,
+    "lon_deg": 112.55748747880618,
+    "residual_rms_hz": 1.0840616871257187
+  }
+}

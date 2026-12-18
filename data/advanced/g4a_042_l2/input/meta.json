@@ -4,7 +4,7 @@
   "error_level": "L2",
   "fc_hz": 137500000.0,
   "fs_hz": 8000.0,
-  "num_samples": 2367415,
+  "num_samples": 3931264,
   "t0_utc": "2026-12-21T03:00:00Z",
   "rx_height_m": 0.0,
   "prior": {
@@ -12,9 +12,9 @@
     "lon_deg": 106.58744101858808,
     "radius_m": 50000.0
   },
-  "el_mask_deg": 20.0,
-  "cn0_dbhz_tca": 49.03089986991944,
-  "snr_db_over_fs_tca": 10.0,
+  "el_mask_deg": 10.0,
+  "cn0_dbhz_tca": 49.0309,
+  "snr_db_over_fs_tca": 10.000000130080565,
   "iq_format": "complex64_le_interleaved_iq",
   "ephemeris_frame": "ECEF_WGS84",
   "time_origin": "first_iq_sample_receive_time_s",

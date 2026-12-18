@@ -13,8 +13,8 @@
     "radius_m": 50000.0
   },
   "el_mask_deg": 10.0,
-  "cn0_dbhz_tca": 51.03089986991944,
-  "snr_db_over_fs_tca": 12.0,
+  "cn0_dbhz_tca": 49.0309,
+  "snr_db_over_fs_tca": 10.000000130080565,
   "iq_format": "complex64_le_interleaved_iq",
   "ephemeris_frame": "ECEF_WGS84",
   "time_origin": "first_iq_sample_receive_time_s",

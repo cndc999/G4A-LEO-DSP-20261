@@ -3,11 +3,11 @@
   "case_id": "g4a_062_l3",
   "error_level": "L3",
   "interface_version": "1.0",
-  "num_samples": 3474987,
-  "duration_s": 434.37325,
+  "num_samples": 3958033,
+  "duration_s": 494.754,
   "prior_truth_distance_m": 27795.331559378395,
-  "max_ephemeris_truth_doppler_error_hz": 3.5581847803594826,
-  "max_true_physics_error_hz": 5.070432962384075e-11,
+  "max_ephemeris_truth_doppler_error_hz": 3.9241589910563306,
+  "max_true_physics_error_hz": 4.956746124662459e-11,
   "public_ephemeris_intentionally_biased": true,
-  "max_abs_instantaneous_f_hz": 2989.0412423762
+  "max_abs_instantaneous_f_hz": 3085.2142664695
 }
